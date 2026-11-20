@@ -14,7 +14,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f3eb" />
+    <meta name="theme-color" content="#170f20" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -28,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <header class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-7 md:px-12">
+    <header class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 border-b border-gold/15 px-6 py-7 md:px-12">
       <a class="brand" href="/" aria-label="Caromancie, accueil">caromancie<span aria-hidden="true"> ✧</span></a>
       <nav aria-label="Navigation principale" class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
         <a href="/#numerologie">Les nombres</a>
@@ -38,7 +38,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </nav>
     </header>
     <main id="contenu"><slot /></main>
-    <footer class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-ink/15 px-6 py-8 text-sm text-ink/70 md:px-12">
+    <footer class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-gold/20 px-6 py-8 text-sm text-ink/70 md:px-12">
       <a class="brand text-xl" href="/">caromancie ✧</a>
       <p>Un espace pour prendre du recul, à votre rythme.</p>
       <p>© {new Date().getFullYear()} Caromancie</p>
