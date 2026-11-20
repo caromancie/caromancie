@@ -36,7 +36,7 @@ Pour ajouter ou retirer une personne, modifier **à la fois** la politique Acces
 | `ATELIER_COURRIELS` | adresses autorisées, séparées par des virgules |
 | `ATELIER_NOMS` | prénoms affichés dans l’historique : `adresse=Prénom,adresse=Prénom` |
 
-Ces valeurs ne sont pas secrètes, mais les adresses restent hors de ce dépôt public.
+Ces valeurs ne sont pas secrètes ; les adresses sont gardées dans Cloudflare plutôt que dans le dépôt.
 
 **Prévisualisations** : ni base ni variables Access. L’API y répond « accès réservé » ; elles ne touchent jamais la base de production. Pour tester une branche avec des données, créer une base D1 de test distincte et la lier à l’environnement Preview.
 

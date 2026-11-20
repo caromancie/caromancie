@@ -64,7 +64,7 @@ export function dtoJournal(ligne) {
 }
 
 // Nom affiché dans le journal, sans l'adresse e-mail. Les prénoms viennent de la variable
-// ATELIER_NOMS (« adresse=Prénom,adresse=Prénom »), configurée dans Cloudflare et non dans ce dépôt public.
+// ATELIER_NOMS (« adresse=Prénom,adresse=Prénom »), configurée dans Cloudflare et non dans le dépôt.
 export async function auteurDe(env, courriel) {
     for (const paire of (env?.ATELIER_NOMS || "").split(",")) {
         const [adresse, nom] = paire.split("=").map(valeur => valeur.trim());
