@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="La boutique — Caromancie"
+  description="Découvrez bientôt les créations Caromancie, ainsi qu’une sélection de tarots et d’objets autour des cartes."
+>
+  <section class="mx-auto max-w-7xl px-6 pb-16 pt-12 md:px-12 md:pb-24 md:pt-20">
+    <p class="eyebrow mb-6 text-gold">La boutique Caromancie</p>
+    <div class="grid items-end gap-8 md:grid-cols-[1.3fr_.7fr]">
+      <div>
+        <h1 class="max-w-3xl font-serif text-5xl leading-[1.08] tracking-tight sm:text-6xl md:text-7xl">Des objets choisis pour <em class="font-normal">prendre le temps.</em></h1>
+        <p class="mt-7 max-w-2xl text-base leading-8 text-ink/75">Retrouvez ici les créations de Caromancie, ainsi que des tarots et d’autres objets autour des cartes. Une boutique à parcourir à votre rythme, par curiosité ou au gré d’une envie.</p>
+      </div>
+      <div class="shop-mark" aria-hidden="true"><span>✧</span><span>à découvrir</span></div>
+    </div>
+    <nav aria-label="Rubriques de la boutique" class="mt-12 flex flex-wrap gap-3">
+      <a class="shop-tab" href="#mes-creations">Mes créations <span aria-hidden="true">↓</span></a>
+      <a class="shop-tab" href="#tarots-autres">Tarots et autres <span aria-hidden="true">↓</span></a>
+    </nav>
+  </section>
+
+  <section id="mes-creations" class="border-y border-ink/15 bg-white/35 px-6 py-16 md:px-12 md:py-24">
+    <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-[.7fr_1.3fr]">
+      <div>
+        <p class="eyebrow mb-5 text-gold">01 / Fait par Caromancie</p>
+        <h2 class="font-serif text-4xl leading-tight md:text-5xl">Mes créations</h2>
+      </div>
+      <div>
+        <p class="max-w-2xl text-lg leading-8 text-ink/80">Des créations imaginées avec soin, dans l’univers des nombres, des cartes et des petits moments que l’on s’accorde.</p>
+        <div class="shop-note mt-8">
+          <span class="shop-note-symbol" aria-hidden="true">✳</span>
+          <div>
+            <h3 class="font-serif text-2xl">La collection se prépare</h3>
+            <p class="mt-3 max-w-xl text-sm leading-7 text-ink/70">Les créations et leurs détails seront présentés ici au fil de leur disponibilité.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarots-autres" class="mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24">
+    <div class="grid gap-10 md:grid-cols-[.7fr_1.3fr]">
+      <div>
+        <p class="eyebrow mb-5 text-gold">02 / Jeux & objets</p>
+        <h2 class="font-serif text-4xl leading-tight md:text-5xl">Tarots et autres</h2>
+      </div>
+      <div>
+        <p class="max-w-2xl text-lg leading-8 text-ink/80">Des tarots et d’autres trouvailles pour celles et ceux qui aiment les images, les symboles et les histoires qu’ils inspirent.</p>
+        <div class="shop-note mt-8">
+          <span class="shop-note-symbol" aria-hidden="true">✧</span>
+          <div>
+            <h3 class="font-serif text-2xl">La sélection arrive</h3>
+            <p class="mt-3 max-w-xl text-sm leading-7 text-ink/70">Les jeux et objets proposés seront ajoutés ici avec leur présentation et les informations utiles pour les découvrir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
