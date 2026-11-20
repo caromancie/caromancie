@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7c5cff">
+    <title>Atelier d’idées — Caromancie</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #fbf7ff;
+            --surface: #ffffff;
+            --bordure: #ece3fb;
+            --texte: #2e2249;
+            --secondaire: #7a6f96;
+            --violet: #7c5cff;
+            --rose: #ec4899;
+            --vert: #16a34a;
+            --ombre: 0 6px 22px rgb(124 92 255 / 10%);
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        :focus-visible { outline: 3px solid rgb(124 92 255 / 35%); outline-offset: 2px; }
+
+        .entete { padding: 22px clamp(16px, 4vw, 48px) 46px; background: linear-gradient(135deg, #7c5cff 0%, #ec4899 55%, #f59e0b 100%); color: #fff; }
+        /* Bouton toujours visible pour repasser au jeu, même en faisant défiler. */
+        .retour {
+            position: fixed; top: 14px; right: 16px; z-index: 20;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 9px 16px; border-radius: 99px; text-decoration: none;
+            background: #fff; color: #5b21b6; font-size: 14px; font-weight: 700;
+            box-shadow: 0 6px 18px rgb(46 34 73 / 22%); transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .retour:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgb(46 34 73 / 28%); }
+        .entete h1 { margin: 4px 0 2px; padding-right: 150px; font-size: clamp(24px, 4vw, 34px); }
+        @media (max-width: 640px) { .entete h1 { padding-right: 0; margin-top: 44px; } }
+        .entete p { margin: 0; opacity: .93; }
+        .bilan { margin-top: 14px; max-width: 480px; }
+        .bilan p { font-weight: 600; }
+        .barre { height: 8px; border-radius: 99px; background: rgb(255 255 255 / 30%); overflow: hidden; margin-top: 6px; }
+        .barre span { display: block; height: 100%; width: 0; background: #fff; border-radius: 99px; transition: width .5s ease; }
+
+        main { max-width: 1100px; margin: -26px auto 0; padding: 0 clamp(16px, 4vw, 48px) 48px; display: grid; gap: 18px; }
+
+        /* Ajout rapide : un seul champ, Entrée pour valider. */
+        .ajout { background: var(--surface); border-radius: 20px; box-shadow: var(--ombre); padding: 14px; display: grid; gap: 10px; }
+        .ajout-ligne { display: flex; gap: 10px; flex-wrap: wrap; }
+        .ajout-ligne input { flex: 1 1 260px; min-width: 0; border: 2px solid var(--bordure); border-radius: 14px; padding: 12px 14px; font-size: 16px; background: #fff; }
+        .ajout-ligne input:focus { border-color: var(--violet); outline: none; }
+        .bouton-ajout { border: 0; border-radius: 14px; padding: 12px 20px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--violet), var(--rose)); }
+        .bouton-ajout:hover { filter: brightness(1.07); }
+        .qui { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--secondaire); }
+        .pastille { border: 1px solid var(--bordure); background: #fff; border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 600; color: var(--secondaire); }
+        .pastille[aria-pressed="true"] { color: #fff; border-color: transparent; background: var(--violet); }
+        .groupe-lancer { position: relative; display: inline-flex; }
+        .groupe-lancer > .action:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+        .groupe-lancer > .action.plus-outil { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 0; padding: 5px 8px; }
+        .menu-outil { position: absolute; top: calc(100% + 4px); right: 0; z-index: 20; min-width: 210px; background: #fff; border: 1px solid var(--bordure); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); padding: 4px; display: flex; flex-direction: column; }
+        .menu-outil button { border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 7px; font-size: 13px; color: var(--secondaire); }
+        .menu-outil button:hover, .menu-outil button:focus-visible { background: #f3f0ff; color: var(--violet); }
+        .menu-outil .courant::after { content: " ✓"; }
+        .pastille[data-qui="S"][aria-pressed="true"] { background: #7c3aed; }
+        .pastille[data-qui="A"][aria-pressed="true"] { background: #0d9488; }
+
+        /* Onglets Prévu / Fait et filtre par personne. */
+        .barre-onglets { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .onglets { display: inline-flex; background: #efe8fd; border-radius: 99px; padding: 4px; }
+        .onglets button { border: 0; background: none; border-radius: 99px; padding: 8px 18px; font-weight: 700; color: var(--secondaire); }
+        .onglets button[aria-selected="true"] { background: #fff; color: var(--texte); box-shadow: 0 2px 8px rgb(124 92 255 / 18%); }
+        .compte { display: inline-block; min-width: 22px; margin-left: 4px; padding: 0 7px; border-radius: 99px; background: #e9defd; font-size: 12px; }
+
+        .liste { display: grid; gap: 10px; }
+        .carte { background: var(--surface); border: 1px solid var(--bordure); border-left: 6px solid #f6c24b; border-radius: 16px; box-shadow: var(--ombre); padding: 12px 14px; display: grid; gap: 8px; }
+        .carte.en-cours { border-left-color: #38bdf8; }
+        .carte.bug { border-left-color: #f87171; }
+        .carte.faite { border-left-color: #4ade80; background: #f7fdf9; }
+        .carte-ligne { display: flex; align-items: center; gap: 10px; }
+        .titre { flex: 1; min-width: 0; border: 1px solid transparent; border-radius: 10px; padding: 6px 8px; font-weight: 650; font-size: 15px; background: transparent; }
+        .titre:hover { border-color: var(--bordure); }
+        .titre:focus { border-color: var(--violet); background: #fff; outline: none; }
+        .faite .titre { text-decoration: line-through; text-decoration-color: rgb(22 163 74 / 55%); color: var(--secondaire); }
+        .personne { appearance: none; border: 0; border-radius: 99px; padding: 4px 12px; font-size: 12px; font-weight: 700; background: #f1f5f9; color: #475569; }
+        .personne.S { background: #ede9fe; color: #5b21b6; }
+        .personne.A { background: #ccfbf1; color: #0f766e; }
+        .actions { display: flex; gap: 6px; flex: none; }
+        .action { border: 1px solid var(--bordure); background: #fff; border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--secondaire); white-space: nowrap; }
+        .action:hover { border-color: var(--violet); color: var(--violet); }
+        .action.principale { border-color: transparent; background: #dcfce7; color: #166534; }
+        .action.principale:hover { background: #bbf7d0; color: #14532d; }
+        .action.active { background: #e0f2fe; border-color: transparent; color: #075985; }
+
+        details.plus summary { cursor: pointer; font-size: 13px; color: var(--secondaire); list-style: none; padding-left: 8px; width: fit-content; }
+        details.plus summary::-webkit-details-marker { display: none; }
+        details.plus summary::before { content: "▸ "; }
+        details.plus[open] summary::before { content: "▾ "; }
+        .resume-detail { color: var(--secondaire); }
+        .zone-detail { display: grid; gap: 8px; padding: 8px 0 2px 8px; }
+        .zone-detail textarea, .zone-detail input[type="text"] { width: 100%; border: 1px solid var(--bordure); border-radius: 10px; padding: 8px 10px; background: #fff; }
+        .zone-detail textarea { resize: vertical; min-height: 60px; }
+        .zone-detail label { display: grid; gap: 3px; font-size: 12px; font-weight: 600; color: var(--secondaire); }
+        .zone-detail label.case { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+        .bas-detail { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .supprimer { border: 0; background: none; color: #b91c1c; font-size: 13px; font-weight: 600; padding: 4px 0; }
+        .confirmation { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+        .confirmation .oui { border: 0; border-radius: 99px; padding: 4px 12px; background: #fee2e2; color: #991b1b; font-weight: 700; }
+        .confirmation .non { border: 0; background: none; color: var(--secondaire); font-weight: 600; }
+        .rappel { margin: 0; padding: 6px 10px; border-radius: 10px; background: #fdf2f8; color: #9d174d; font-size: 13px; font-weight: 600; }
+        .vide { text-align: center; color: var(--secondaire); padding: 28px 12px; background: var(--surface); border-radius: 16px; border: 1px dashed var(--bordure); }
+
+        .journal { background: var(--surface); border-radius: 16px; padding: 12px 16px; box-shadow: var(--ombre); }
+        .journal summary { cursor: pointer; font-weight: 700; }
+        .journal ol { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+        .journal time { color: var(--secondaire); font-size: 12px; margin-right: 6px; }
+
+        .toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .25s ease; background: #2e2249; color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 600; font-size: 14px; box-shadow: 0 8px 24px rgb(0 0 0 / 20%); max-width: calc(100% - 32px); text-align: center; }
+        .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+        .toast.erreur { background: #b91c1c; }
+
+        @media (max-width: 640px) {
+            .carte-ligne { flex-wrap: wrap; }
+            .titre { flex-basis: 100%; order: -1; }
+            .actions { margin-left: auto; }
+        }
+    </style>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="/atelier/idees.js" defer></script>
+</head>
+<body hidden>
+    <header class="entete">
+        <a class="retour" href="/" title="Revenir au site">← Retour au site</a>
+        <h1>💡 Atelier d’idées</h1>
+        <p>Les idées pour Caromancie, à garder sous la main et à réaliser à son rythme.</p>
+        <div class="bilan">
+            <p id="bilan-texte">Chargement…</p>
+            <div class="barre" aria-hidden="true"><span id="bilan-barre"></span></div>
+        </div>
+    </header>
+
+    <main>
+        <form id="formulaire-ajout" class="ajout" autocomplete="off">
+            <div class="ajout-ligne">
+                <input id="nouveau-titre" maxlength="120" placeholder="Une idée ? Écris-la puis appuie sur Entrée" aria-label="Nouvelle idée" required>
+                <button class="bouton-ajout" type="submit">Ajouter</button>
+            </div>
+        </form>
+
+        <div class="barre-onglets">
+            <div class="onglets" role="tablist" aria-label="Idées prévues, faites, ou bugs signalés">
+                <button type="button" role="tab" id="onglet-prevu" data-onglet="prevu" aria-selected="true" aria-controls="liste">Prévu <span class="compte" id="compte-prevu">0</span></button>
+                <button type="button" role="tab" id="onglet-fait" data-onglet="fait" aria-selected="false" aria-controls="liste">Fait <span class="compte" id="compte-fait">0</span></button>
+                <button type="button" role="tab" id="onglet-bugs" data-onglet="bugs" aria-selected="false" aria-controls="liste">Bugs <span class="compte" id="compte-bugs">0</span></button>
+            </div>
+        </div>
+
+        <section id="liste" class="liste" role="tabpanel" aria-labelledby="onglet-prevu"></section>
+
+        <details class="journal">
+            <summary>Historique récent</summary>
+            <ol id="journal"></ol>
+        </details>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
