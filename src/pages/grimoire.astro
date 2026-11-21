@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Le grimoire — Caromancie" description="Explorez le grimoire de Caromancie : des articles sur les cartes, les nombres et les astres pour nourrir votre curiosité.">
+  <section class="mx-auto max-w-6xl px-6 pb-16 pt-12 md:px-12 md:pb-20 md:pt-20">
+    <p class="eyebrow mb-6 text-gold">Le grimoire de Caromancie</p>
+    <h1 class="max-w-3xl font-serif text-5xl leading-[1.08] tracking-tight sm:text-6xl md:text-7xl">Des symboles à explorer, <em class="font-normal">des idées à emporter.</em></h1>
+    <p class="mt-7 max-w-2xl leading-8 text-ink/75">J’ouvre ici les pages de mon grimoire pour partager avec vous des pistes autour des cartes, des nombres et des astres. Installez-vous, choisissez ce qui vous attire et prenez le temps de lire à votre rythme.</p>
+    <nav aria-label="Articles du grimoire" class="mt-10 flex flex-wrap gap-3">
+      <a class="shop-tab" href="#question-cartes">Une question aux cartes <span aria-hidden="true">↓</span></a>
+      <a class="shop-tab" href="#nombres-quotidien">Les nombres au quotidien <span aria-hidden="true">↓</span></a>
+      <a class="shop-tab" href="#carte-du-ciel">La carte du ciel <span aria-hidden="true">↓</span></a>
+    </nav>
+  </section>
+
+  <section aria-label="Articles" class="border-t border-ink/15 bg-white/35 px-6 py-16 md:px-12 md:py-24">
+    <div class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-3">
+      <article id="question-cartes" class="rounded-2xl border border-gold/20 bg-paper p-7 md:p-9">
+        <p class="eyebrow mb-5 text-gold">Les cartes</p>
+        <h2 class="font-serif text-3xl leading-tight">Une question pour ouvrir le dialogue</h2>
+        <div class="mt-6 space-y-4 leading-8 text-ink/75">
+          <p>Devant une décision, on aimerait parfois que les cartes répondent par oui ou par non. Pourtant, une question ouverte peut offrir davantage d’espace pour comprendre ce qui compte pour vous.</p>
+          <p>Au lieu de chercher « Que va-t-il arriver ? », vous pourriez demander : « Qu’est-ce qui mérite mon attention dans cette situation ? » Regardez l’image, les détails qui vous touchent et les idées qu’ils font naître.</p>
+          <p>Notez ensuite une chose que vous aimeriez éclaircir, puis choisissez un petit geste à votre portée : poser une question, prendre un temps de repos ou chercher une information.</p>
+        </div>
+      </article>
+
+      <article id="nombres-quotidien" class="rounded-2xl border border-gold/20 bg-paper p-7 md:p-9">
+        <p class="eyebrow mb-5 text-gold">Les nombres</p>
+        <h2 class="font-serif text-3xl leading-tight">Quand un nombre attire votre regard</h2>
+        <div class="mt-6 space-y-4 leading-8 text-ink/75">
+          <p>Une heure aperçue sur une horloge, un numéro qui revient dans la journée : certains nombres retiennent notre attention. En numérologie, ils invitent à explorer un langage symbolique.</p>
+          <p>Si un nombre vous intrigue, prenez-le comme une pause plutôt que comme une consigne. À quoi pensiez-vous à cet instant ? Y a-t-il une question qui revient, elle aussi, dans votre quotidien ?</p>
+          <p>Vous pouvez écrire quelques mots dans un carnet et voir ce qui en ressort. Gardez ce qui vous parle, sans vous sentir obligé de trouver un message partout.</p>
+        </div>
+      </article>
+
+      <article id="carte-du-ciel" class="rounded-2xl border border-gold/20 bg-paper p-7 md:p-9">
+        <p class="eyebrow mb-5 text-gold">Les astres</p>
+        <h2 class="font-serif text-3xl leading-tight">Découvrir sa carte du ciel</h2>
+        <div class="mt-6 space-y-4 leading-8 text-ink/75">
+          <p>Une carte du ciel représente la position des astres à un moment et dans un lieu donnés. En astrologie, celle de votre naissance sert de point de départ à une lecture symbolique.</p>
+          <p>Le signe solaire est souvent le premier que l’on découvre. La Lune et l’Ascendant apportent d’autres repères à explorer, sans résumer à eux seuls la richesse d’une personne.</p>
+          <p>Curieux ou curieuse de voir à quoi ressemble la vôtre ? Préparez votre date, votre lieu et, si vous la connaissez, votre heure de naissance.</p>
+        </div>
+        <a class="mt-6 inline-block text-sm text-gold underline" href="/theme-astral/">Découvrir le thème astral <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+</Base>
