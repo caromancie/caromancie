@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Caromancie — Les nombres, les cartes et vous" description="Découvrez la numérologie et la cartomancie comme des invitations à réfléchir, à vous écouter et à explorer ce qui compte pour vous.">
+<Base title="Caromancie — Les nombres, les cartes et les astres" description="Découvrez la numérologie, la cartomancie et le thème astral comme des invitations à réfléchir, à vous écouter et à explorer ce qui compte pour vous.">
   <section class="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-12 md:grid-cols-[1.2fr_1fr] md:px-12 md:pb-28 md:pt-20">
     <div class="order-2 md:order-1">
       <p class="eyebrow mb-7 text-gold">Numérologie & cartomancie</p>
@@ -29,10 +29,10 @@ import Base from '../layouts/Base.astro';
   <section id="explorer" class="border-y border-ink/15 bg-white/35 px-6 py-20 md:px-12">
     <div class="mx-auto max-w-6xl">
       <div class="mb-12 flex flex-wrap items-end justify-between gap-5">
-        <div><p class="eyebrow mb-4 text-gold">Deux portes d’entrée</p><h2 class="font-serif text-4xl tracking-tight md:text-5xl">Laissez parler votre curiosité.</h2></div>
+        <div><p class="eyebrow mb-4 text-gold">Trois portes d’entrée</p><h2 class="font-serif text-4xl tracking-tight md:text-5xl">Laissez parler votre curiosité.</h2></div>
         <p class="max-w-xs text-sm leading-7 text-ink/70">Des symboles à explorer, des questions à se poser, du temps pour s’écouter.</p>
       </div>
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <article id="numerologie" class="rounded-2xl border border-ink/15 bg-paper p-8 md:p-10">
           <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">01 / Les nombres</span><span class="font-serif text-4xl" aria-hidden="true">∞</span></div>
           <h3 class="font-serif text-3xl">La numérologie</h3>
@@ -45,6 +45,12 @@ import Base from '../layouts/Base.astro';
           <p class="mt-5 leading-8 text-ink/75">Une image, une scène, un détail qui attire l’œil. Les cartes peuvent servir de point de départ pour mettre des mots sur une situation et regarder ses possibilités sous un autre angle.</p>
           <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">Une invitation à formuler vos questions et à prendre du recul sur ce qui vous traverse.</p>
         </article>
+        <a id="theme-astral" href="/theme-astral/" aria-label="Découvrir le thème astral" class="block rounded-2xl border border-ink/15 bg-paper p-8 text-inherit no-underline md:p-10">
+          <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">03 / Les astres</span><span class="font-serif text-4xl" aria-hidden="true">☾</span></div>
+          <h3 class="font-serif text-3xl">Le thème astral</h3>
+          <p class="mt-5 leading-8 text-ink/75">La position des astres au moment de votre naissance offre une lecture symbolique de votre personnalité, de vos émotions et de votre façon d’aborder le monde.</p>
+          <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">À explorer : votre signe solaire, votre signe lunaire et votre ascendant. Découvrez votre carte du ciel personnelle.</p>
+        </a>
       </div>
     </div>
   </section>

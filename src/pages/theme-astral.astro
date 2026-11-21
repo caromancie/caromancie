@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Découvrez votre thème astral — Caromancie" description="Découvrez les symboles du Soleil, de la Lune et de l’Ascendant, puis calculez gratuitement votre thème astral.">
+  <article class="mx-auto max-w-6xl px-6 py-12 md:px-12 md:py-20">
+    <header class="mx-auto mb-12 max-w-3xl text-center">
+      <p class="eyebrow mb-5 text-gold">Les astres et vous</p>
+      <h1 class="font-serif text-4xl leading-tight tracking-tight md:text-6xl">Découvrez votre thème astral</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-ink/75">Votre carte du ciel rassemble les positions des astres à votre naissance. Renseignez votre date, votre heure et votre lieu de naissance pour en découvrir les premiers repères.</p>
+    </header>
+
+    <div class="mx-auto mb-16 max-w-[505px] overflow-hidden rounded-2xl border border-gold/25 shadow-2xl">
+      <img src="/theme-astral.png" alt="Carte du ciel astrologique dorée sur un fond de ciel étoilé violet." width="505" height="505" fetchpriority="high" class="block h-auto w-full" />
+    </div>
+
+    <section aria-label="Calculateur de thème astral" class="mx-auto max-w-3xl rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-10">
+      <h2 class="mb-5 font-serif text-3xl">Votre carte du ciel</h2>
+      <p class="mb-6 leading-7 text-ink/75">Le calculateur vous guide pour saisir vos informations de naissance. L’heure exacte aide notamment à déterminer l’Ascendant.</p>
+      <a href="https://natalchart.co/?utm_source=widget&amp;utm_medium=embed" rel="nofollow" class="text-sm text-gold underline">Calcul du thème astral · natalchart.co</a>
+      <script src="https://natalchart.co/widget.js" data-lang="fr" data-theme="auto" async></script>
+    </section>
+
+    <section aria-labelledby="reperes-astraux" class="mt-16">
+      <p class="eyebrow mb-4 text-gold">Quelques repères</p>
+      <h2 id="reperes-astraux" class="font-serif text-3xl md:text-4xl">Soleil, Lune et Ascendant</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <article class="rounded-2xl border border-ink/15 bg-paper p-6">
+          <h3 class="font-serif text-2xl text-gold">Le Soleil</h3>
+          <p class="mt-3 leading-7 text-ink/75">Il représente le signe auquel on pense le plus souvent : celui où se trouvait le Soleil à votre naissance. Il évoque votre élan et votre manière de prendre votre place.</p>
+        </article>
+        <article class="rounded-2xl border border-ink/15 bg-paper p-6">
+          <h3 class="font-serif text-2xl text-gold">La Lune</h3>
+          <p class="mt-3 leading-7 text-ink/75">En astrologie, elle est associée au monde émotionnel, aux besoins de réconfort et aux réflexes intérieurs. Sa position dépend de la date et de l’heure de naissance.</p>
+        </article>
+        <article class="rounded-2xl border border-ink/15 bg-paper p-6">
+          <h3 class="font-serif text-2xl text-gold">L’Ascendant</h3>
+          <p class="mt-3 leading-7 text-ink/75">Il correspond au signe qui se levait à l’horizon au moment et au lieu de votre naissance. Son calcul demande une heure de naissance aussi précise que possible.</p>
+        </article>
+      </div>
+      <p class="mt-8 leading-7 text-ink/65">Ces repères proposent une lecture symbolique à explorer librement ; ils ne définissent pas à eux seuls une personne.</p>
+    </section>
+  </article>
+</Base>
