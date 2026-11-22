@@ -1,38 +1,18 @@
 # Caromancie.be
 
-- Astro statique + Tailwind CSS 4 + TypeScript ; hébergement Cloudflare Pages.
-- Budget minimal. Préférer du HTML généré et du JavaScript ciblé.
-- Conserver une expérience simple pour Carole qui travaille sur Windows.
-- Avant modification : lire `git status`, conserver les changements non liés.
-- Vérifier les changements avec `npm run check` puis `npm run build`.
-- Ne pas inventer d'interprétations attribuées au PDF, de tarifs ou de témoignages.
-- Le dépôt GitHub est privé (Carole y est collaboratrice). Ne pas y déposer le PDF ni de données privées pour autant.
-- Référence historique : `backup/avant-refonte-2026-10-20`.
+- Projet Astro statique avec Tailwind CSS 4 et TypeScript ; déploiement Cloudflare Pages.
+- Modifier le minimum nécessaire et préserver les changements déjà présents dans Git.
+- Repères : accueil `src/pages/index.astro`, boutique `src/pages/boutique.astro`, styles `src/styles/global.css`, API Pages `functions/api/`, interface atelier `public/atelier/`.
+- Pour tout contenu public, suivre [`documentation/ligne-editoriale.md`](documentation/ligne-editoriale.md).
+- Vérifications selon le risque, principe Pareto : pour une retouche minime et isolée, ne lance aucune vérification si elle n’apporte pas d’information utile ; privilégie une seule vérification ciblée. Utiliser `npm run check` pour les changements Astro/TypeScript qui le justifient et `npm run build` avant une livraison ou si le changement touche la configuration, les routes ou la compilation. Ne pas lancer les deux systématiquement, ni vérifier systématiquement une modification éditoriale ou CSS simple.
+- Ne pas ajouter de PDF de référence ni de données privées au dépôt.
+- Prends la majorité des décisions sans consulter l'utilisateur. D'autant plus si le résultat d'une décision n'a pas de potentiel destructif et est réversible.
+- Lorsque l'avis de l'utilisateur est souhaitable, afin d'adopter au mieux sa vision et ses préférences personnelles, consulte-le par des choix multiples.
+- Quand la tâche en cours est aboutie, propose à l'utilisateur un bouton CTA qui veut dire commit, fusionne et publie (déploie) en une fois.
 
-## Ligne éditoriale validée
+## Publication Cloudflare Pages
 
-Décision d'Arnaud du 20 octobre 2026. Appliquer cette ligne à tous les contenus publics, notamment aux fiches numérologiques et aux textes de cartomancie.
-
-### Voix et intention
-- Caromancie parle en son nom dans toutes ses réponses et tous ses contenus publics. Elle a appris ses sujets et partage volontiers ce qu'elle sait, avec une voix claire et assurée.
-- Les livres, PDF et autres références servent à l'apprentissage et au contrôle éditorial internes. Ne pas parler du livre, de la source, de l'extraction ou de la méthode de rédaction dans une fiche ou une réponse destinée aux visiteurs.
-- Une voix douce, adulte et complice, chaleureuse, concrète et légèrement poétique.
-- Associer la symbolique à une finesse psychologique et au sens pratique d'un accompagnement psychosocial.
-- Accueillir les émotions et les difficultés du quotidien avec des mots simples ; aider à clarifier une situation et à trouver une prise concrète.
-- Garder une touche de mystère, en restant ancré dans la vie réelle. Éviter les formules ésotériques génériques, le ton infantilisant et les promesses creuses.
-- Cette sensibilité guide l'écriture : ne pas se présenter comme psychologue ou assistant social qualifié et ne pas faire passer le contenu pour une consultation professionnelle.
-
-### Structure de chaque fiche
-1. **Symbolique du nombre ou de la carte** : l'expliquer simplement, avec une accroche qui résonne. Vérifier sa fidélité aux références dans le travail éditorial interne.
-2. **Vécu possible** : proposer un lien avec une situation concrète (hésitation, solitude, surcharge, besoin de reconnaissance, changement…), sans supposer connaître la personne.
-3. **Question de réflexion** : aider à préciser ses besoins, ses choix ou ce qui dépend d'elle.
-4. **Petit pas concret** : proposer une action réaliste, accessible et sans pression (poser une limite, demander une information, reprendre contact ou préparer une démarche).
-
-### Principes à respecter
-- Le symbole ouvre une réflexion ; il ne permet pas de déduire l'état psychologique, le passé ou l'avenir d'une personne.
-- Proposer des pistes avec des formulations ouvertes : « cela peut évoquer… », « si cela vous parle… ». Laisser chacun retenir ce qui lui correspond.
-- Aucun diagnostic, aucune prédiction certaine, aucune culpabilisation, aucune injonction ni encouragement à dépendre des lectures.
-- Préserver la liberté de choix et le rythme de la personne. Les textes ne remplacent pas un accompagnement psychologique ou social.
-- Conserver en privé la traçabilité des références et distinguer, pendant la rédaction, le sens appris des questions et suggestions pratiques créées par Caromancie. Le texte public forme une réponse originale et cohérente, sans étiquettes de provenance.
-- Éviter les précautions répétées dans chaque fiche (« sans garantir », « sans annoncer », etc.) : une formulation ouverte et le cadrage général du site suffisent. La fiche doit garder une voix confiante sans promettre un résultat.
-- Avant de produire un corpus complet, faire valider un petit lot représentatif pour vérifier le ton, la variété et l'utilité des actions proposées.
+- Une demande explicite de publier ou déployer autorise directement le push sur `main` et le déploiement de production ; ne pas demander de confirmation supplémentaire.
+- Les identifiants locaux sont dans `.env`, déjà ignoré par Git : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Ne jamais les afficher, les ajouter au dépôt ou les transmettre.
+- Avant un déploiement, lancer `npm run build` si le changement touche Astro, une route ou la compilation. Éviter les vérifications redondantes.
+- Déployer `dist/` vers le projet Pages `caromancie` sur la branche `main`, puis vérifier une seule fois que l’URL publique répond et contient le changement attendu.
