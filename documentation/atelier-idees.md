@@ -2,7 +2,7 @@
 
 Adresse : **https://caromancie.be/atelier/** (aussi servie sur `caromancie.pages.dev/atelier/`).
 
-L’atelier garde les idées de développement du site, réservé à Carole et Arnaud. On peut marquer un titre `[Bug]` pour le retrouver dans l’onglet Bugs. « Je m’y mets » ouvre Claude Code ou Codex ; le prompt indique le dépôt à utiliser. Pour Codex, il est copié et doit être collé dans la conversation.
+L’atelier garde les idées de développement du site, réservé à Carole et Arnaud. On peut marquer un titre `[Bug]` pour le retrouver dans l’onglet Bugs. « Je m’y mets » ouvre Claude Code ou Codex ; le prompt choisit le dépôt selon le prénom du compte connecté : Carole sur Linux Mint, Arnaud sur son Mac. Pour Codex, il est copié et doit être collé dans la conversation.
 
 ## Se connecter
 

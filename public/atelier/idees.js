@@ -12,6 +12,7 @@
 
     let idees = [];
     let entrees = [];
+    let pseudoConnecte = "";
     let onglet = lireOnglet();
     let filtre = "tous";
     let responsableNouveau = "";
@@ -80,6 +81,7 @@
         document.body.hidden = false;
         idees = donnees.idees;
         entrees = donnees.journal;
+        pseudoConnecte = donnees.pseudo || "";
         if (!lireOutil()) outil = OUTIL_PAR_PSEUDO[donnees.pseudo] || "codex";
         if (!responsableInitialise) {
             responsableInitialise = true;
@@ -120,7 +122,13 @@
 
     // Le prompt rappelle le dépôt et ses consignes à l’agent choisi.
     function promptIdee(idee) {
-        const lignes = [`Travaille sur le projet Caromancie dans /Users/arnaudchretien/Documents/ChatGPT/Caromancie.be. Lis AGENTS.md et vérifie que tu es dans le bon dépôt. Voici l’idée à étudier et réaliser : ${idee.identifiant} — ${idee.titre}`];
+        const cheminsParPseudo = {
+            carole: "/home/carole/Documents/caromancie.be/caromancie",
+            arnaud: "/Users/arnaudchretien/Documents/ChatGPT/Caromancie.be"
+        };
+        const chemin = cheminsParPseudo[pseudoConnecte.trim().toLocaleLowerCase("fr")];
+        const depot = chemin ? `dans ${chemin}` : "dans le dépôt Caromancie déjà ouvert dans l’éditeur";
+        const lignes = [`Travaille sur le projet Caromancie ${depot}. Lis AGENTS.md et vérifie que tu es dans le bon dépôt. Voici l’idée à étudier et réaliser : ${idee.identifiant} — ${idee.titre}`];
         if (idee.detail) lignes.push(`Précisions : ${idee.detail}`);
         if (idee.branche) lignes.push(`Branche déjà indiquée : ${idee.branche}`);
         lignes.push("Respecte les changements existants, puis indique ce qui a été réalisé et vérifié.");
