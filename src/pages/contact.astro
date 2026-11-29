@@ -31,18 +31,59 @@ const adresse = 'caromancie.aide@gmail.com';
         <input type="hidden" name="_template" value="table" />
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
-        <div class="grid gap-2">
-          <label for="nom" class="text-sm font-medium">Votre nom</label>
-          <input id="nom" name="name" autocomplete="name" required maxlength="100" class="min-h-12 rounded-lg border border-gold/30 bg-plum px-4 text-ink outline-none focus:border-gold" />
-        </div>
-        <div class="grid gap-2">
-          <label for="courriel" class="text-sm font-medium">Votre adresse e-mail</label>
-          <input id="courriel" name="email" type="email" autocomplete="email" required maxlength="254" class="min-h-12 rounded-lg border border-gold/30 bg-plum px-4 text-ink outline-none focus:border-gold" />
-        </div>
-        <div class="grid gap-2">
-          <label for="message" class="text-sm font-medium">Votre message</label>
-          <textarea id="message" name="message" required minlength="10" maxlength="5000" rows="7" class="rounded-lg border border-gold/30 bg-plum px-4 py-3 text-ink outline-none focus:border-gold"></textarea>
-        </div>
+        <fieldset class="grid gap-5">
+          <legend class="mb-1 font-serif text-2xl">Votre demande</legend>
+          <div class="grid gap-2">
+            <label for="objet" class="text-sm font-medium">Quel est l'objet de votre message ?</label>
+            <select id="objet" name="Objet de la demande" required class="min-h-12 w-full rounded-lg border border-gold/30 bg-plum px-4 text-ink outline-none focus:border-gold">
+              <option value="" disabled selected>Choisissez une option</option>
+              <option>Simple contact / question générale</option>
+              <option>1 question au pendule — 3 €</option>
+              <option>3 questions au pendule — 7 €</option>
+              <option>5 questions au pendule — 10 €</option>
+              <option>Message du moment – 1 carte — 5 €</option>
+              <option>Message personnalisé de la semaine — 7 €</option>
+              <option>Tirage 3 cartes — 10 €</option>
+              <option>Cœur &amp; relations — 12 €</option>
+              <option>Travail &amp; projets — 12 €</option>
+              <option>Chemin personnel — 12 €</option>
+              <option>Ma situation personnelle — 15 €</option>
+              <option>Tirage approfondi — 20 €</option>
+              <option>Consultation écrite personnalisée — 25 €</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="grid gap-5">
+          <legend class="mb-1 font-serif text-2xl">Vos informations</legend>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid gap-2">
+              <label for="prenom" class="text-sm font-medium">Prénom *</label>
+              <input id="prenom" name="Prénom" autocomplete="given-name" required maxlength="100" class="min-h-12 rounded-lg border border-gold/30 bg-plum px-4 text-ink outline-none focus:border-gold" />
+            </div>
+            <div class="grid gap-2">
+              <label for="nom" class="text-sm font-medium">Nom *</label>
+              <input id="nom" name="Nom" autocomplete="family-name" required maxlength="100" class="min-h-12 rounded-lg border border-gold/30 bg-plum px-4 text-ink outline-none focus:border-gold" />
+            </div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid gap-2">
+              <label for="courriel" class="text-sm font-medium">Adresse email *</label>
+              <input id="courriel" name="email" type="email" autocomplete="email" required maxlength="254" class="min-h-12 rounded-lg border border-gold/30 bg-plum px-4 text-ink outline-none focus:border-gold" />
+            </div>
+            <div class="grid gap-2">
+              <label for="date-naissance" class="text-sm font-medium">Date de naissance *</label>
+              <input id="date-naissance" name="Date de naissance" type="date" autocomplete="bday" required class="min-h-12 rounded-lg border border-gold/30 bg-plum px-4 text-ink outline-none focus:border-gold" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grid gap-2">
+          <legend class="mb-1 font-serif text-2xl">Votre question ou votre demande</legend>
+          <label for="message" class="text-sm font-medium">Votre question ou votre demande *</label>
+          <textarea id="message" name="Votre question ou votre demande" required minlength="10" maxlength="5000" rows="9" aria-describedby="message-help" class="w-full rounded-lg border border-gold/30 bg-plum px-4 py-3 text-ink outline-none focus:border-gold"></textarea>
+          <p id="message-help" class="text-sm leading-6 text-ink/65">Expliquez votre question, votre situation ou votre demande en quelques lignes. Pour un tirage, vous pouvez préciser les éléments que vous souhaitez porter à ma connaissance afin que je puisse mieux comprendre votre démarche.</p>
+        </fieldset>
         <button type="submit" class="min-h-12 justify-self-start rounded-full bg-gold px-6 font-medium text-plum transition hover:bg-ink">Envoyer le message</button>
         <p id="contact-status" class="min-h-6 text-sm text-ink/80" role="status" aria-live="polite"></p>
         <p class="text-xs leading-6 text-ink/60">L’envoi est assuré par FormSubmit, qui transmet votre message par e-mail et conserve les soumissions pendant 30 jours. Lors du premier envoi, une validation de l’adresse de réception peut être demandée. Les coordonnées saisies accompagnent votre message pour permettre une réponse.</p>
@@ -53,6 +94,11 @@ const adresse = 'caromancie.aide@gmail.com';
   <script>
     const form = document.querySelector<HTMLFormElement>('#contact-form');
     const status = document.querySelector<HTMLElement>('#contact-status');
+    const objet = document.querySelector<HTMLSelectElement>('#objet');
+    const prestation = new URLSearchParams(window.location.search).get('prestation');
+    if (objet && prestation && Array.from(objet.options).some((option) => option.value === prestation)) {
+      objet.value = prestation;
+    }
 
     form?.addEventListener('submit', async (event) => {
       event.preventDefault();

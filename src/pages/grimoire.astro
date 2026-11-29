@@ -21,7 +21,7 @@ const anciensAncrages: Record<string, string> = { 'une-question-aux-cartes': 'qu
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {articles.sort((a, b) => a.order - b.order).map(article => (
           <article id={anciensAncrages[article.slug]} class="grimoire-card overflow-hidden rounded-2xl border border-gold/20 bg-paper" data-category={article.category}>
-            <a href={`/grimoire/${article.slug}/`} tabindex="-1" aria-hidden="true"><img src={article.image} alt="" width="720" height="480" class="aspect-[3/2] w-full object-cover" loading="lazy" /></a>
+            <a href={`/grimoire/${article.slug}/`} tabindex="-1" aria-hidden="true"><img src={article.image} alt="" width="720" height="480" class:list={["aspect-[3/2] w-full", article.slug === 'deux-fleurs-deux-intentions' ? "bg-white object-contain" : "object-cover"]} loading="lazy" /></a>
             <div class="p-7"><p class="eyebrow mb-4 text-gold">{article.category}</p><h3 class="font-serif text-3xl leading-tight">{article.title}</h3><p class="mt-4 leading-7 text-ink/75">{article.description}</p><a class="mt-6 inline-block text-sm text-gold underline" href={`/grimoire/${article.slug}/`}>Découvrir <span class="sr-only">{article.title}</span> <span aria-hidden="true">↗</span></a></div>
           </article>
         ))}

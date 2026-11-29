@@ -11,7 +11,7 @@ import Base from '../layouts/Base.astro';
       <p class="mt-5 text-xs text-ink/65">Avec curiosité. En gardant votre liberté.</p>
     </div>
     <div class="order-1 px-5 md:order-2 md:px-8">
-      <img class="hero-image max-w-[min(76vw,320px)] sm:max-w-[380px] md:max-w-[480px]" src="/voyante-lune.png" alt="Une cartomancienne sous une lune lumineuse, accompagnée d’un chat noir et d’un pendule de cristal violet." width="1024" height="1536" fetchpriority="high" />
+      <img class="hero-image max-w-[min(76vw,320px)] sm:max-w-[380px] md:max-w-[480px]" src="/optimisation-webp/voyante-lune.webp" alt="Une cartomancienne sous une lune lumineuse, accompagnée d’un chat noir et d’un pendule de cristal violet." width="1024" height="1536" fetchpriority="high" />
     </div>
   </section>
   <section class="mx-auto max-w-4xl px-6 py-16 md:px-12 md:py-24">
@@ -29,30 +29,58 @@ import Base from '../layouts/Base.astro';
   <section id="explorer" class="border-y border-ink/15 bg-white/35 px-6 py-20 md:px-12">
     <div class="mx-auto max-w-6xl">
       <div class="mb-12 flex flex-wrap items-end justify-between gap-5">
-        <div><p class="eyebrow mb-4 text-gold">Trois portes d’entrée</p><h2 class="font-serif text-4xl tracking-tight md:text-5xl">Laissez parler votre curiosité.</h2></div>
+        <div><p class="eyebrow mb-4 text-gold">Explorer les symboles</p><h2 class="font-serif text-4xl tracking-tight md:text-5xl">Laissez parler votre curiosité.</h2></div>
         <p class="max-w-xs text-sm leading-7 text-ink/70">Des symboles à explorer, des questions à se poser, du temps pour s’écouter.</p>
       </div>
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <article id="numerologie" class="rounded-2xl border border-ink/15 bg-paper p-8 md:p-10">
-          <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">01 / Les nombres</span><span class="font-serif text-4xl" aria-hidden="true">∞</span></div>
-          <h3 class="font-serif text-3xl">La numérologie</h3>
-          <p class="mt-5 leading-8 text-ink/75">Les nombres font partie de notre quotidien. La numérologie leur associe une lecture symbolique : une manière de nourrir la réflexion sur soi et sur les étapes de la vie.</p>
-          <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">À explorer : les nombres personnels et les suites de nombres, souvent appelées « nombres des anges ».</p>
-        </article>
-        <article id="cartomancie" class="rounded-2xl border border-gold/20 bg-plum/60 p-8 md:p-10">
-          <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">02 / Les cartes</span><span class="font-serif text-4xl" aria-hidden="true">✧</span></div>
-          <h3 class="font-serif text-3xl">La cartomancie</h3>
-          <p class="mt-5 leading-8 text-ink/75">Une image, une scène, un détail qui attire l’œil. Les cartes peuvent servir de point de départ pour mettre des mots sur une situation et regarder ses possibilités sous un autre angle.</p>
-          <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">Une invitation à formuler vos questions et à prendre du recul sur ce qui vous traverse.</p>
-        </article>
-        <a id="theme-astral" href="/theme-astral/" aria-label="Découvrir le thème astral" class="block rounded-2xl border border-ink/15 bg-paper p-8 text-inherit no-underline md:p-10">
-          <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">03 / Les astres</span><span class="font-serif text-4xl" aria-hidden="true">☾</span></div>
-          <h3 class="font-serif text-3xl">Le thème astral</h3>
-          <p class="mt-5 leading-8 text-ink/75">La position des astres au moment de votre naissance offre une lecture symbolique de votre personnalité, de vos émotions et de votre façon d’aborder le monde.</p>
-          <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">À explorer : votre signe solaire, votre signe lunaire et votre ascendant. Découvrez votre carte du ciel personnelle.</p>
+      <div class="grid gap-6 md:grid-cols-2">
+        <a id="numerologie" href="/numerologie/" aria-label="Découvrir la numérologie" class="block overflow-hidden rounded-2xl border border-ink/15 bg-paper text-inherit no-underline">
+          <img src="/accueil/numerologie-photo.jpg" alt="" width="1200" height="800" class="aspect-[3/2] w-full object-cover" loading="lazy" />
+          <div class="p-8 md:p-10">
+            <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">01 / Les nombres</span><span class="font-serif text-4xl" aria-hidden="true">∞</span></div>
+            <h3 class="font-serif text-3xl">La numérologie</h3>
+            <p class="mt-5 leading-8 text-ink/75">Les nombres font partie de notre quotidien. La numérologie leur associe une lecture symbolique : une manière de nourrir la réflexion sur soi et sur les étapes de la vie.</p>
+            <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">À explorer : les nombres personnels et les suites de nombres, souvent appelées « nombres des anges ».</p>
+          </div>
+        </a>
+        <a id="cartomancie" href="/cartomancie/" aria-label="Découvrir la cartomancie" class="block overflow-hidden rounded-2xl border border-gold/20 bg-plum/60 text-inherit no-underline">
+          <img src="/accueil/cartomancie-photo.jpg" alt="" width="1200" height="800" class="aspect-[3/2] w-full object-cover" loading="lazy" />
+          <div class="p-8 md:p-10">
+            <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">02 / Les cartes</span><span class="font-serif text-4xl" aria-hidden="true">✧</span></div>
+            <h3 class="font-serif text-3xl">La cartomancie</h3>
+            <p class="mt-5 leading-8 text-ink/75">Une image, une scène, un détail qui attire l’œil. Les cartes peuvent servir de point de départ pour mettre des mots sur une situation et regarder ses possibilités sous un autre angle.</p>
+            <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">Une invitation à formuler vos questions et à prendre du recul sur ce qui vous traverse.</p>
+          </div>
+        </a>
+        <a id="theme-astral" href="/theme-astral/" aria-label="Découvrir le thème astral" class="block overflow-hidden rounded-2xl border border-ink/15 bg-paper text-inherit no-underline">
+          <img src="/accueil/theme-astral-photo.jpg" alt="" width="1200" height="800" class="aspect-[3/2] w-full object-cover" loading="lazy" />
+          <div class="p-8 md:p-10">
+            <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">03 / Les astres</span><span class="font-serif text-4xl" aria-hidden="true">☾</span></div>
+            <h3 class="font-serif text-3xl">Le thème astral</h3>
+            <p class="mt-5 leading-8 text-ink/75">La position des astres au moment de votre naissance offre une lecture symbolique de votre personnalité, de vos émotions et de votre façon d’aborder le monde.</p>
+            <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">À explorer : votre signe solaire, votre signe lunaire et votre ascendant. Découvrez votre carte du ciel personnelle.</p>
+          </div>
+        </a>
+        <a id="phases-lunaires" href="/phases-lunaires/" class="block overflow-hidden rounded-2xl border border-ink/15 bg-paper text-inherit no-underline">
+          <img src="/optimisation-webp/phases-lunaires-photo.webp" alt="Huit lunes en différentes phases, disposées sur un tissu bleu nuit près d’une bougie." width="1536" height="1024" class="aspect-[3/2] w-full object-cover" loading="lazy" />
+          <div class="p-8 md:p-10">
+            <div class="mb-12 flex items-start justify-between"><span class="eyebrow text-gold">04 / La lune</span><span class="font-serif text-4xl" aria-hidden="true">☾</span></div>
+            <h3 class="font-serif text-3xl">Les phases lunaires</h3>
+            <p class="mt-5 leading-8 text-ink/75">De la nouvelle lune à la pleine lune, le cycle lunaire change de forme et de lumière. Ces étapes peuvent offrir un repère symbolique pour observer les élans, les pauses et les transitions de votre quotidien.</p>
+            <p class="mt-5 border-t border-ink/15 pt-5 text-sm leading-7">À explorer : la nouvelle lune, le premier quartier, la pleine lune et le dernier quartier.</p>
+          </div>
         </a>
       </div>
     </div>
+  </section>
+  <section aria-labelledby="lithotherapie" class="px-6 py-16 md:px-12 md:py-20">
+    <a href="/lithotherapie/" class="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-br from-[#392541] via-[#30203a] to-[#21182b] text-inherit no-underline shadow-xl md:grid-cols-[1fr_1.1fr]">
+      <img src="/optimisation-webp/lithotherapie-illustration.webp" alt="" width="1536" height="1024" loading="lazy" class="aspect-[3/2] h-full w-full border-b border-gold/15 object-cover md:border-b-0 md:border-r" />
+      <div class="flex flex-col items-start justify-center p-8 sm:p-10 md:p-14">
+        <p class="eyebrow mb-4 text-gold">Un univers complémentaire</p>
+        <h2 id="lithotherapie" class="font-serif text-3xl leading-tight md:text-4xl">La lithothérapie</h2>
+        <p class="mt-5 max-w-xl leading-8 text-ink/75">Pierres et cristaux invitent à découvrir un autre univers symbolique, tout en douceur.</p>
+      </div>
+    </a>
   </section>
   <section id="approche" class="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[.6fr_1fr] md:px-12 md:py-28">
     <div><p class="eyebrow mb-5 text-gold">L’esprit Caromancie</p><span class="font-serif text-7xl" aria-hidden="true">✳</span></div>

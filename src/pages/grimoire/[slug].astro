@@ -9,7 +9,7 @@ const Content = article.Content;
   <article class="mx-auto max-w-4xl px-6 pb-20 pt-12 md:px-12 md:pt-20">
     <a href="/grimoire/" class="text-sm text-gold underline">← Retour au grimoire</a>
     <header class="mt-10"><p class="eyebrow mb-5 text-gold">{article.category}</p><h1 class="font-serif text-4xl leading-tight sm:text-5xl md:text-6xl">{article.title}</h1><p class="mt-6 max-w-3xl text-lg leading-8 text-ink/75">{article.description}</p></header>
-    <img src={article.image} alt={article.imageAlt} width="720" height="480" class="mt-10 aspect-[3/2] w-full rounded-2xl border border-gold/20 object-cover" />
+    <img src={article.image} alt={article.imageAlt} width="720" height="480" class:list={["mt-10 aspect-[3/2] w-full rounded-2xl border border-gold/20", article.slug === 'deux-fleurs-deux-intentions' ? "bg-white object-contain" : "object-cover"]} />
     <div class="article-content mt-12 max-w-3xl"><Content /></div>
     <a href="/grimoire/" class="shop-tab mt-12">← Toutes les fiches</a>
   </article>
@@ -21,5 +21,8 @@ const Content = article.Content;
     .article-content :global(ul) { list-style: disc; }
     .article-content :global(ol) { list-style: decimal; }
     .article-content :global(a) { color: var(--color-gold); text-decoration: underline; }
+    .article-content :global(.experience-photo) { margin: 2rem 0; }
+    .article-content :global(.experience-photo img) { width: 100%; border-radius: 1rem; border: 1px solid rgb(201 169 110 / .2); }
+    .article-content :global(.experience-photo figcaption) { margin-top: .65rem; color: rgb(247 237 247 / .7); font-size: .9rem; line-height: 1.6; }
   </style>
 </Base>

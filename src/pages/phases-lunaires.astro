@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Les phases lunaires : comprendre le cycle de la Lune — Caromancie"
+  description="Découvrez les huit phases lunaires et leur symbolique, et trouvez une façon personnelle d’observer le cycle de la Lune."
+>
+  <article class="mx-auto max-w-6xl px-6 py-12 md:px-12 md:py-20">
+    <header class="mx-auto mb-12 max-w-3xl text-center">
+      <p class="eyebrow mb-5 text-gold">La lune et ses rythmes</p>
+      <h1 class="font-serif text-4xl leading-tight tracking-tight md:text-6xl">Les phases lunaires</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-ink/75">La Lune semble changer de forme au fil des nuits. Son cycle offre un spectacle familier et, pour qui le souhaite, un support simple pour prendre le temps d’observer ce qui évolue en soi et autour de soi.</p>
+    </header>
+
+    <figure class="mx-auto mb-16 max-w-4xl overflow-hidden rounded-2xl border border-gold/20">
+      <img src="/optimisation-webp/phases-lunaires-photo.webp" alt="Huit lunes en différentes phases, de la nouvelle lune à la pleine lune puis au dernier croissant." width="1536" height="1024" fetchpriority="high" class="block aspect-[3/2] w-full object-cover" />
+    </figure>
+
+    <section aria-labelledby="cycle-lunaire" class="mx-auto max-w-4xl">
+      <p class="eyebrow mb-4 text-gold">Le cycle en quelques repères</p>
+      <h2 id="cycle-lunaire" class="font-serif text-3xl md:text-4xl">Huit étapes, un même cycle</h2>
+      <p class="mt-6 leading-8 text-ink/75">La Lune ne produit pas sa propre lumière : elle réfléchit celle du Soleil. En tournant autour de la Terre, elle nous présente des portions différentes de sa face éclairée. Le cycle complet, d’une nouvelle lune à la suivante, dure environ 29 jours et demi.</p>
+      <article class="mt-8 flex items-center gap-6 rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8" aria-live="polite">
+        <span id="phase-lunaire-icone" class="shrink-0 font-serif text-6xl text-gold md:text-7xl" aria-hidden="true">🌑</span>
+        <div>
+          <p class="eyebrow text-gold">Aujourd’hui</p>
+          <h3 id="phase-lunaire-nom" class="mt-2 font-serif text-2xl md:text-3xl">Phase actuelle de la Lune</h3>
+          <p id="phase-lunaire-description" class="mt-2 max-w-xl leading-7 text-ink/75">La face tournée vers nous est peu éclairée et la Lune est difficile à voir.</p>
+        </div>
+      </article>
+      <script>
+        const phases = [
+          { name: 'Nouvelle Lune', icon: '🌑', description: 'La face tournée vers nous est peu éclairée et la Lune est difficile à voir.' },
+          { name: 'Premier Croissant', icon: '🌒', description: 'Un fin croissant lumineux apparaît et grandit au fil des nuits.' },
+          { name: 'Premier Quartier', icon: '🌓', description: 'La moitié du disque lunaire nous paraît éclairée.' },
+          { name: 'Gibbeuse Croissante', icon: '🌔', description: 'La partie éclairée continue de s’étendre avant la pleine lune.' },
+          { name: 'Pleine Lune', icon: '🌕', description: 'Le disque nous apparaît entièrement éclairé.' },
+          { name: 'Gibbeuse Décroissante', icon: '🌖', description: 'Après la pleine lune, la portion éclairée visible diminue peu à peu.' },
+          { name: 'Dernier Quartier', icon: '🌗', description: 'Une moitié du disque est de nouveau éclairée, de l’autre côté.' },
+          { name: 'Dernier Croissant', icon: '🌘', description: 'Un croissant fin demeure avant le retour à la nouvelle lune.' },
+        ];
+        const synodicMonth = 29.530588853;
+        const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
+        const icon = document.querySelector('#phase-lunaire-icone');
+        const name = document.querySelector('#phase-lunaire-nom');
+        const description = document.querySelector('#phase-lunaire-description');
+
+        function updateMoonPhase() {
+          const age = ((Date.now() - knownNewMoon) / 86400000 % synodicMonth + synodicMonth) % synodicMonth;
+          const phaseIndex = Math.round(age / synodicMonth * phases.length) % phases.length;
+          const phase = phases[phaseIndex];
+          icon.textContent = phase.icon;
+          name.textContent = phase.name;
+          description.textContent = phase.description;
+        }
+
+        updateMoonPhase();
+        const nextMidnight = new Date();
+        nextMidnight.setHours(24, 0, 0, 0);
+        window.setTimeout(() => {
+          updateMoonPhase();
+          window.setInterval(updateMoonPhase, 86400000);
+        }, nextMidnight.getTime() - Date.now());
+      </script>
+    </section>
+
+    <section aria-labelledby="symbolique-lunaire" class="mx-auto mt-16 max-w-4xl">
+      <p class="eyebrow mb-4 text-gold">Repères et symboliques</p>
+      <h2 id="symbolique-lunaire" class="font-serif text-3xl md:text-4xl">1. Les huit phases de la Lune</h2>
+      <p class="mt-5 leading-8 text-ink/75">Au fil du cycle, chaque phase a sa place et son apparence. Dans les traditions lunaires, elles sont aussi associées à des symboliques qui peuvent nourrir une réflexion personnelle. Elles restent des repères, à accueillir librement selon ce qui vous parle.</p>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <div class="flex items-center gap-4"><span class="font-serif text-4xl text-gold" aria-hidden="true">🌑</span><h3 class="font-serif text-2xl">1. La Nouvelle Lune</h3></div>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>Elle marque le début d'un nouveau cycle lunaire. Dans les traditions lunaires, elle est associée aux nouveaux départs, à l'introspection, à la réflexion et à la formulation de nouvelles intentions.</p>
+            <p>C'est une période symboliquement propice pour faire le point, réfléchir à ses projets, définir ses objectifs et préparer ce que l'on souhaite voir évoluer.</p>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <div class="flex items-center gap-4"><span class="font-serif text-4xl text-gold" aria-hidden="true">🌒</span><h3 class="font-serif text-2xl">2. Le Premier Croissant</h3></div>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>C'est le début visible de la croissance lunaire. Cette phase symbolise l'émergence des idées, les premières initiatives, l'espoir et les nouvelles possibilités.</p>
+            <p>Elle est traditionnellement associée à la mise en mouvement des projets, à l'attraction de ce que l'on souhaite développer et aux premiers pas vers ses objectifs.</p>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <div class="flex items-center gap-4"><span class="font-serif text-4xl text-gold" aria-hidden="true">🌓</span><h3 class="font-serif text-2xl">3. Le Premier Quartier</h3></div>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>Cette phase est associée à l'action, à la volonté, aux décisions et au dépassement des difficultés.</p>
+            <p>C'est le moment symbolique pour avancer concrètement, prendre des décisions, surmonter les obstacles et donner davantage de force aux projets commencés.</p>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <div class="flex items-center gap-4"><span class="font-serif text-4xl text-gold" aria-hidden="true">🌔</span><h3 class="font-serif text-2xl">4. La Lune Gibbeuse Croissante</h3></div>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>La Lune continue de grandir avant d'atteindre la Pleine Lune. Cette période symbolise la progression, la persévérance, les ajustements et la préparation à l'aboutissement.</p>
+            <p>Elle invite à rester attentif à ses projets, à corriger ce qui doit l'être et à poursuivre ses efforts.</p>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <div class="flex items-center gap-4"><span class="font-serif text-4xl text-gold" aria-hidden="true">🌕</span><h3 class="font-serif text-2xl">5. La Pleine Lune</h3></div>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>Elle correspond au moment où le disque lunaire apparaît entièrement éclairé depuis la Terre.</p>
+            <p>Dans les traditions, elle est associée à l'accomplissement, à la gratitude, à l'intensité symbolique et à la mise en lumière de ce qui a été entrepris.</p>
+            <p>C'est également une période traditionnellement privilégiée pour les rituels de purification et les pratiques symboliques de recharge des pierres, bijoux et objets personnels.</p>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <div class="flex items-center gap-4"><span class="font-serif text-4xl text-gold" aria-hidden="true">🌖</span><h3 class="font-serif text-2xl">6. La Lune Gibbeuse Décroissante</h3></div>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>Après la Pleine Lune, la partie éclairée commence progressivement à diminuer.</p>
+            <p>Cette phase est symboliquement associée au bilan, à la gratitude, au partage et à la transmission de ce que l'on a appris.</p>
+            <p>Elle invite à prendre du recul, à apprécier le chemin parcouru et à réfléchir à ce que l'on peut partager avec les autres.</p>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <div class="flex items-center gap-4"><span class="font-serif text-4xl text-gold" aria-hidden="true">🌗</span><h3 class="font-serif text-2xl">7. Le Dernier Quartier</h3></div>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>Cette phase est traditionnellement associée au tri, au détachement, à la libération et à la remise en question.</p>
+            <p>C'est le moment symbolique pour se débarrasser de certaines habitudes, abandonner ce qui nous freine, faire le point sur ses erreurs et repartir sur des bases plus saines.</p>
+            <p>Elle est également associée aux rituels symboliques de libération et de bannissement.</p>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <div class="flex items-center gap-4"><span class="font-serif text-4xl text-gold" aria-hidden="true">🌘</span><h3 class="font-serif text-2xl">8. Le Dernier Croissant</h3></div>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>La partie éclairée de la Lune devient de plus en plus fine avant le retour de la Nouvelle Lune.</p>
+            <p>Cette phase symbolise le repos, l'apaisement, le recentrage et la transition vers un nouveau cycle.</p>
+            <p>Elle invite à ralentir, à prendre soin de soi, à terminer ce qui doit l'être et à laisser place au renouveau.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="phenomenes-lunaires" class="mx-auto mt-16 max-w-4xl">
+      <p class="eyebrow mb-4 text-gold">Appellations traditionnelles</p>
+      <h2 id="phenomenes-lunaires" class="font-serif text-3xl md:text-4xl">2. Les phénomènes lunaires particuliers</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <h3 class="font-serif text-2xl">La Lune Bleue</h3>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>La Lune Bleue désigne généralement la deuxième Pleine Lune qui apparaît au cours d'un même mois civil. Il existe également une autre définition traditionnelle liée au calendrier des saisons.</p>
+            <p>Même si elle n'est pas réellement bleue, cette appellation possède une symbolique particulière dans certaines traditions. Elle est notamment associée à l'abondance, aux intentions, aux opportunités et aux moments rares.</p>
+          </div>
+        </article>
+        <article class="rounded-2xl border border-gold/20 bg-plum/60 p-6 md:p-8">
+          <h3 class="font-serif text-2xl">La Lune Noire</h3>
+          <div class="mt-4 space-y-3 leading-7 text-ink/75">
+            <p>La Lune Noire possède plusieurs définitions selon les traditions. Elle peut notamment désigner un mois comportant deux Nouvelles Lunes.</p>
+            <p>Dans certaines pratiques ésotériques, elle est associée à l'introspection profonde, au travail intérieur, à la libération de ce qui ne nous correspond plus et à la préparation d'un nouveau départ.</p>
+            <p>Il s'agit d'une appellation traditionnelle : elle ne désigne pas une phase lunaire supplémentaire.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <a href="/#explorer" class="mx-auto mt-8 inline-block text-sm text-gold underline">← Retour aux univers à explorer</a>
+  </article>
+</Base>
