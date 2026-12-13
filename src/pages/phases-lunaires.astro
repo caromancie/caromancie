@@ -47,6 +47,10 @@ import Base from '../layouts/Base.astro';
         const description = document.querySelector('#phase-lunaire-description');
 
         function updateMoonPhase() {
+          if (!icon || !name || !description) {
+            throw new Error('Les éléments d’affichage de la phase lunaire sont introuvables.');
+          }
+
           const age = ((Date.now() - knownNewMoon) / 86400000 % synodicMonth + synodicMonth) % synodicMonth;
           const phaseIndex = Math.round(age / synodicMonth * phases.length) % phases.length;
           const phase = phases[phaseIndex];

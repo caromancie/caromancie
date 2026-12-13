@@ -12,6 +12,7 @@
 
 ## Publication Cloudflare Pages
 
+- Pour toute demande de mise à jour du site, pousser la branche `main` vers le dépôt GitHub `caromancie/caromancie`, puis déployer sur Cloudflare Pages le projet `caromancie`, branche `main`. `bobume/caromancie` est une ancienne destination historique et ne doit plus être utilisée.
 - Une demande explicite de publier ou déployer autorise directement le push sur `main` et le déploiement de production ; ne pas demander de confirmation supplémentaire.
 - Les identifiants locaux sont dans `.env`, déjà ignoré par Git : `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`. Ne jamais les afficher, les ajouter au dépôt ou les transmettre.
 - Avant un déploiement, lancer `npm run build` si le changement touche Astro, une route ou la compilation. Éviter les vérifications redondantes.
