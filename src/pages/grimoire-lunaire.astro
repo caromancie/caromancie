@@ -34,9 +34,11 @@ import { lunarArticles, cycles } from '../grimoire-lunaire/articles';
       <p id="aucun-resultat" class="mt-8 text-ink/75" hidden>Aucune pratique ne correspond à ce cycle pour le moment.</p>
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {lunarArticles.map(article => (
-          <article class="grimoire-lunaire-card overflow-hidden rounded-2xl border border-gold/20 bg-paper" data-cycles={article.cycles.join('|')}>
-            <a href={`/grimoire-lunaire/${article.slug}/`} tabindex="-1" aria-hidden="true"><img src={article.image} alt="" width="720" height="480" class="aspect-[3/2] w-full object-cover" loading="lazy" /></a>
-            <div class="p-7"><p class="eyebrow mb-3 text-gold">{article.phase}</p><h3 class="font-serif text-3xl leading-tight">{article.title}</h3><p class="mt-4 leading-7 text-ink/75">{article.description}</p><a class="mt-6 inline-block text-sm text-gold underline" href={`/grimoire-lunaire/${article.slug}/`}>Découvrir <span class="sr-only">{article.title}</span> <span aria-hidden="true">↗</span></a></div>
+          <article class="grimoire-lunaire-card overflow-hidden rounded-2xl border border-gold/20 bg-paper transition hover:border-gold/50" data-cycles={article.cycles.join('|')}>
+            <a class="block h-full rounded-2xl text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" href={`/grimoire-lunaire/${article.slug}/`}>
+              <img src={article.image} alt="" width="720" height="480" class="aspect-[3/2] w-full object-cover" loading="lazy" />
+              <div class="p-7"><p class="eyebrow mb-3 text-gold">{article.phase}</p><h3 class="font-serif text-3xl leading-tight">{article.title}</h3><p class="mt-4 leading-7 text-ink/75">{article.description}</p></div>
+            </a>
           </article>
         ))}
       </div>
