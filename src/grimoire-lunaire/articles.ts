@@ -12,7 +12,6 @@ export interface LunarArticle {
 }
 
 export const cycles = [
-  { slug: 'tous-les-cycles', label: 'Tous les cycles' },
   { slug: 'nouvelle-lune', label: 'Nouvelle Lune' },
   { slug: 'lune-croissante', label: 'Lune croissante' },
   { slug: 'pleine-lune', label: 'Pleine Lune' },

@@ -46,7 +46,7 @@ import { lunarArticles, cycles } from '../grimoire-lunaire/articles';
       let count = 0;
       cards.forEach(card => {
         const cardCycles = card.dataset.cycles?.split('|') ?? [];
-        const visible = selected === 'all' || cardCycles.includes(selected ?? '') || (selected !== 'tous-les-cycles' && cardCycles.includes('tous-les-cycles'));
+        const visible = selected === 'all' || cardCycles.includes(selected ?? '');
         card.hidden = !visible;
         if (visible) count++;
       });
