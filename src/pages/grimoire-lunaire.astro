@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { lunarArticles } from '../grimoire-lunaire/articles';
+import { lunarArticles, cycles } from '../grimoire-lunaire/articles';
 ---
 <Base title="Grimoire lunaire — Caromancie" description="Des pratiques lunaires symboliques pour observer les cycles, poser ses intentions et prendre un temps pour soi.">
   <section class="mx-auto max-w-6xl px-6 pb-14 pt-12 md:px-12 md:pb-20 md:pt-20">
@@ -18,9 +18,14 @@ import { lunarArticles } from '../grimoire-lunaire/articles';
     <div class="mx-auto max-w-6xl">
       <p class="eyebrow mb-4 text-gold">À explorer à votre rythme</p>
       <h2 id="bibliotheque-lunaire" class="font-serif text-4xl md:text-5xl">Les pratiques lunaires</h2>
+      <div class="mt-8 flex flex-wrap gap-3" role="group" aria-label="Filtrer les pratiques par cycle lunaire">
+        <button type="button" class="shop-tab" data-filter="all" aria-pressed="true">Tout découvrir</button>
+        {cycles.map(cycle => <button type="button" class="shop-tab" data-filter={cycle.slug} aria-pressed="false">{cycle.label}</button>)}
+      </div>
+      <p id="aucun-resultat" class="mt-8 text-ink/75" hidden>Aucune pratique ne correspond à ce cycle pour le moment.</p>
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {lunarArticles.map(article => (
-          <article class="overflow-hidden rounded-2xl border border-gold/20 bg-paper">
+          <article class="grimoire-lunaire-card overflow-hidden rounded-2xl border border-gold/20 bg-paper" data-cycles={article.cycles.join('|')}>
             <a href={`/grimoire-lunaire/${article.slug}/`} tabindex="-1" aria-hidden="true"><img src={article.image} alt="" width="720" height="480" class="aspect-[3/2] w-full object-cover" loading="lazy" /></a>
             <div class="p-7"><p class="eyebrow mb-3 text-gold">{article.phase}</p><h3 class="font-serif text-3xl leading-tight">{article.title}</h3><p class="mt-4 leading-7 text-ink/75">{article.description}</p><a class="mt-6 inline-block text-sm text-gold underline" href={`/grimoire-lunaire/${article.slug}/`}>Découvrir <span class="sr-only">{article.title}</span> <span aria-hidden="true">↗</span></a></div>
           </article>
@@ -32,9 +37,28 @@ import { lunarArticles } from '../grimoire-lunaire/articles';
       </aside>
     </div>
   </section>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('.grimoire-lunaire-card');
+    const empty = document.querySelector<HTMLElement>('#aucun-resultat');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const selected = button.dataset.filter;
+      let count = 0;
+      cards.forEach(card => {
+        const cardCycles = card.dataset.cycles?.split('|') ?? [];
+        const visible = selected === 'all' || cardCycles.includes(selected ?? '') || (selected !== 'tous-les-cycles' && cardCycles.includes('tous-les-cycles'));
+        card.hidden = !visible;
+        if (visible) count++;
+      });
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      if (empty) empty.hidden = count > 0;
+    }));
+  </script>
   <style>
     .phase-guide { display: grid; gap: .3rem; padding: 1rem 1.15rem; border: 1px solid rgb(237 180 119 / 24%); border-radius: .9rem; background: rgb(23 15 32 / 45%); }
     .phase-guide strong { color: var(--color-gold); font-family: var(--font-serif); font-size: 1.15rem; }
     .phase-guide span { color: rgb(247 237 247 / .78); font-size: .9rem; line-height: 1.6; }
+    .grimoire-lunaire-card[hidden] { display: none; }
+    button[aria-pressed="true"] { background: #754579; border-color: #edb477; }
   </style>
 </Base>
