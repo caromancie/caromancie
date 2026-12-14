@@ -10,6 +10,15 @@ const Content = article.Content;
     <a href="/grimoire/" class="text-sm text-gold underline">← Retour au grimoire</a>
     <header class="mt-10"><p class="eyebrow mb-5 text-gold">{article.category}</p><h1 class="font-serif text-4xl leading-tight sm:text-5xl md:text-6xl">{article.title}</h1><p class="mt-6 max-w-3xl text-lg leading-8 text-ink/75">{article.description}</p></header>
     <img src={article.image} alt={article.imageAlt} width="720" height="480" class:list={["mt-10 aspect-[3/2] w-full rounded-2xl border border-gold/20", article.slug === 'deux-fleurs-deux-intentions' ? "bg-white object-contain" : "object-cover"]} />
+    {article.slug === 'une-question-aux-cartes' && (
+      <aside class="mt-6 flex flex-col items-start gap-4 rounded-2xl border border-gold/30 bg-[#57465F] p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+        <div>
+          <h2 class="font-serif text-2xl">Envie d’aller plus loin ?</h2>
+          <p class="mt-2 max-w-xl text-sm leading-7 text-ink/75">Découvrez les messages et tirages approfondis pour explorer votre question avec les cartes.</p>
+        </div>
+        <a href="/boutique/#messages-title" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-gold px-5 py-2 text-sm font-medium text-plum transition hover:bg-gold/85">Découvrir les tirages</a>
+      </aside>
+    )}
     <div class="article-content mt-12 max-w-3xl"><Content /></div>
     <a href="/grimoire/" class="shop-tab mt-12">← Toutes les fiches</a>
   </article>
