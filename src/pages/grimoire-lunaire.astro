@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { lunarArticles } from '../grimoire-lunaire/articles';
+---
+<Base title="Grimoire lunaire — Caromancie" description="Des pratiques lunaires symboliques pour observer les cycles, poser ses intentions et prendre un temps pour soi.">
+  <section class="mx-auto max-w-6xl px-6 pb-14 pt-12 md:px-12 md:pb-20 md:pt-20">
+    <p class="eyebrow mb-6 text-gold">Les cycles comme repères</p>
+    <h1 class="max-w-4xl font-serif text-5xl leading-[1.08] tracking-tight sm:text-6xl md:text-7xl">Le Grimoire <em class="font-normal">lunaire</em></h1>
+    <p class="mt-7 max-w-2xl leading-8 text-ink/75">La Lune revient, change de forme et nous offre un rythme pour faire le point. Retrouvez ici des pratiques symboliques à adapter à votre quotidien, sans règle à suivre ni résultat à atteindre.</p>
+    <div class="mt-8 grid max-w-4xl gap-3 sm:grid-cols-2">
+      <p class="phase-guide"><strong>Nouvelle Lune</strong><span>Renouveau, intentions et nouveaux départs</span></p>
+      <p class="phase-guide"><strong>Lune croissante</strong><span>Projets, souhaits et développement</span></p>
+      <p class="phase-guide"><strong>Pleine Lune</strong><span>Gratitude, libération et prise de conscience</span></p>
+      <p class="phase-guide"><strong>Lune décroissante</strong><span>Purification, lâcher-prise et recentrage</span></p>
+    </div>
+  </section>
+  <section class="border-t border-ink/15 bg-white/35 px-6 py-16 md:px-12 md:py-20" aria-labelledby="bibliotheque-lunaire">
+    <div class="mx-auto max-w-6xl">
+      <p class="eyebrow mb-4 text-gold">À explorer à votre rythme</p>
+      <h2 id="bibliotheque-lunaire" class="font-serif text-4xl md:text-5xl">Les pratiques lunaires</h2>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {lunarArticles.map(article => (
+          <article class="overflow-hidden rounded-2xl border border-gold/20 bg-paper">
+            <a href={`/grimoire-lunaire/${article.slug}/`} tabindex="-1" aria-hidden="true"><img src={article.image} alt="" width="720" height="480" class="aspect-[3/2] w-full object-cover" loading="lazy" /></a>
+            <div class="p-7"><p class="eyebrow mb-3 text-gold">{article.phase}</p><h3 class="font-serif text-3xl leading-tight">{article.title}</h3><p class="mt-4 leading-7 text-ink/75">{article.description}</p><a class="mt-6 inline-block text-sm text-gold underline" href={`/grimoire-lunaire/${article.slug}/`}>Découvrir <span class="sr-only">{article.title}</span> <span aria-hidden="true">↗</span></a></div>
+          </article>
+        ))}
+      </div>
+      <aside class="mt-14 max-w-3xl border-t border-gold/25 pt-7" aria-label="Pour aller plus loin">
+        <p class="eyebrow mb-3 text-gold">Pour aller plus loin</p>
+        <p class="leading-7 text-ink/75">Vous trouverez d’autres créations et accompagnements dans la <a class="text-gold underline" href="/boutique/">Boutique de Caromancie</a>.</p>
+      </aside>
+    </div>
+  </section>
+  <style>
+    .phase-guide { display: grid; gap: .3rem; padding: 1rem 1.15rem; border: 1px solid rgb(237 180 119 / 24%); border-radius: .9rem; background: rgb(23 15 32 / 45%); }
+    .phase-guide strong { color: var(--color-gold); font-family: var(--font-serif); font-size: 1.15rem; }
+    .phase-guide span { color: rgb(247 237 247 / .78); font-size: .9rem; line-height: 1.6; }
+  </style>
+</Base>
