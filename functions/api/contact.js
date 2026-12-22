@@ -10,7 +10,7 @@ export const onRequestPost = gerer(async ({ request }) => {
 
     let response;
     try {
-        response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(destinataire)}`, {
+        response = await fetch(`https://formsubmit.co/ajax/${destinataire}`, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(formulaire),

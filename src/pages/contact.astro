@@ -249,9 +249,20 @@ const adresse = 'caromancie.aide@gmail.com';
         updatePaymentSummary();
         status.textContent = 'Votre message a bien été envoyé. Merci de m’avoir écrit.';
       } catch (error) {
-        status.textContent = error instanceof Error
-          ? `${error.message} Vous pouvez aussi m’écrire directement à caromancie.aide@gmail.com.`
-          : 'L’envoi n’a pas abouti. Vous pouvez m’écrire directement à caromancie.aide@gmail.com.';
+        const details = [...new FormData(form).entries()]
+          .filter(([name, value]) => name !== '_honey' && typeof value === 'string')
+          .map(([name, value]) => `${name} : ${value}`)
+          .join('\n\n');
+        const sujet = objet?.value ? `Message Caromancie — ${objet.value}` : 'Message depuis Caromancie.be';
+        const lienCourriel = document.createElement('a');
+        lienCourriel.className = 'underline decoration-gold/50 underline-offset-4';
+        lienCourriel.href = `mailto:caromancie.aide@gmail.com?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(details)}`;
+        lienCourriel.textContent = 'Ouvrir un e-mail prérempli';
+        status.replaceChildren(
+          document.createTextNode(`${error instanceof Error ? error.message : 'L’envoi automatique n’a pas abouti.'} `),
+          lienCourriel,
+          document.createTextNode(' pour envoyer votre demande depuis votre messagerie.'),
+        );
       } finally {
         if (button) button.disabled = false;
       }

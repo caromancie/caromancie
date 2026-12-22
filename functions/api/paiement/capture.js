@@ -68,7 +68,7 @@ export const onRequestPost = gerer(async ({ request, env }) => {
     };
     let resultat;
     try {
-        const envoi = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent("caromancie.aide@gmail.com")}`, {
+        const envoi = await fetch("https://formsubmit.co/ajax/caromancie.aide@gmail.com", {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(message),
