@@ -115,7 +115,6 @@ const adresse = 'caromancie.aide@gmail.com';
     const prestation = new URLSearchParams(window.location.search).get('prestation');
     let paypalSdkPromise: Promise<void> | null = null;
     let paiementTermine = false;
-    const recipient = form?.dataset.recipient;
 
     type PaypalButtons = {
       Buttons: (options: {
@@ -235,22 +234,24 @@ const adresse = 'caromancie.aide@gmail.com';
       status.textContent = 'Envoi en cours…';
 
       try {
-        const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient ?? '')}`, {
+        const response = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(form))),
         });
-        if (!response.ok) throw new Error('Échec de l’envoi');
-
-        const result = await response.json();
-        if (result.success !== 'true' && result.success !== true) throw new Error('Échec de l’envoi');
+        const result: { success?: boolean; erreur?: string } = await response.json();
+        if (!response.ok || result.success !== true) {
+          throw new Error(result.erreur ?? 'Le service d’envoi n’a pas accepté le message.');
+        }
         const selectedPrestation = objet?.value;
         form.reset();
         if (objet && selectedPrestation) objet.value = selectedPrestation;
         updatePaymentSummary();
         status.textContent = 'Votre message a bien été envoyé. Merci de m’avoir écrit.';
-      } catch {
-        status.textContent = 'L’envoi n’a pas abouti. Vous pouvez m’écrire directement à caromancie.aide@gmail.com.';
+      } catch (error) {
+        status.textContent = error instanceof Error
+          ? `${error.message} Vous pouvez aussi m’écrire directement à caromancie.aide@gmail.com.`
+          : 'L’envoi n’a pas abouti. Vous pouvez m’écrire directement à caromancie.aide@gmail.com.';
       } finally {
         if (button) button.disabled = false;
       }
