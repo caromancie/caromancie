@@ -16,16 +16,12 @@ const adresse = 'caromancie.aide@gmail.com';
         <p class="eyebrow mb-3 text-gold">Vous préférez le courrier ?</p>
         <a class="text-lg underline decoration-gold/50 underline-offset-4" href={`mailto:${adresse}`}>{adresse}</a>
       </div>
-      <div class="mt-8 border-t border-gold/25 pt-6">
-        <p class="eyebrow mb-3 text-gold">Régler une prestation</p>
-        <a class="text-lg underline decoration-gold/50 underline-offset-4" href="https://www.paypal.me/caromancie" target="_blank" rel="noopener noreferrer">Payer avec PayPal</a>
-      </div>
     </div>
 
     <div class="rounded-2xl border border-gold/20 bg-white/5 p-6 sm:p-9">
       <form
         id="contact-form"
-        action={`https://formsubmit.co/${adresse}`}
+        action="/contact/"
         method="POST"
         class="grid gap-6"
         data-recipient={adresse}
@@ -41,32 +37,32 @@ const adresse = 'caromancie.aide@gmail.com';
             <select id="objet" name="Objet de la demande" required class="min-h-12 w-full rounded-lg border border-gold/30 bg-plum px-4 text-ink outline-none focus:border-gold">
               <option value="" disabled selected>Choisissez une option</option>
               <option>Simple contact / question générale</option>
-              <option data-price="3">1 question au pendule — 3 €</option>
-              <option data-price="7">3 questions au pendule — 7 €</option>
-              <option data-price="10">5 questions au pendule — 10 €</option>
-              <option data-price="5">Message du moment – 1 carte — 5 €</option>
-              <option data-price="10">Votre guidance de la semaine — 10 €</option>
-              <option data-price="10">Tirage 3 cartes – Situation, éclairage, conseil — 10 €</option>
-              <option data-price="15">Cœur &amp; relations — 15 €</option>
-              <option data-price="15">Travail &amp; projets — 15 €</option>
-              <option data-price="15">Chemin personnel — 15 €</option>
-              <option data-price="15">Ma situation personnelle — 15 €</option>
-              <option data-price="15">Choix entre deux voies — 15 €</option>
-              <option data-price="15">Interprétation d'un rêve — 15 €</option>
-              <option data-price="25">Mission de vie &amp; chemin d’âme — 25 €</option>
-              <option data-price="25">Blocages &amp; évolution personnelle — 25 €</option>
-              <option data-price="25">Vies antérieures &amp; mémoires symboliques — 25 €</option>
-              <option data-price="25">Pack Guidance du mois — 25 €</option>
-              <option data-price="55">Tirage de l'année à venir — 55 €</option>
+              <option data-service-id="pendule-1" data-price="3">1 question au pendule — 3 €</option>
+              <option data-service-id="pendule-3" data-price="7">3 questions au pendule — 7 €</option>
+              <option data-service-id="pendule-5" data-price="10">5 questions au pendule — 10 €</option>
+              <option data-service-id="message-carte" data-price="5">Message du moment – 1 carte — 5 €</option>
+              <option data-service-id="guidance-semaine" data-price="10">Votre guidance de la semaine — 10 €</option>
+              <option data-service-id="tirage-3-cartes" data-price="10">Tirage 3 cartes – Situation, éclairage, conseil — 10 €</option>
+              <option data-service-id="coeur-relations" data-price="15">Cœur &amp; relations — 15 €</option>
+              <option data-service-id="travail-projets" data-price="15">Travail &amp; projets — 15 €</option>
+              <option data-service-id="chemin-personnel" data-price="15">Chemin personnel — 15 €</option>
+              <option data-service-id="situation-personnelle" data-price="15">Ma situation personnelle — 15 €</option>
+              <option data-service-id="choix-voies" data-price="15">Choix entre deux voies — 15 €</option>
+              <option data-service-id="interpretation-reve" data-price="15">Interprétation d'un rêve — 15 €</option>
+              <option data-service-id="mission-vie" data-price="25">Mission de vie &amp; chemin d’âme — 25 €</option>
+              <option data-service-id="blocages-evolution" data-price="25">Blocages &amp; évolution personnelle — 25 €</option>
+              <option data-service-id="vies-anterieures" data-price="25">Vies antérieures &amp; mémoires symboliques — 25 €</option>
+              <option data-service-id="guidance-mois" data-price="25">Pack Guidance du mois — 25 €</option>
+              <option data-service-id="tirage-annee" data-price="55">Tirage de l'année à venir — 55 €</option>
             </select>
           </div>
         </fieldset>
 
         <section id="payment-summary" class="hidden rounded-2xl border border-gold/30 bg-plum/30 p-5" aria-labelledby="payment-title" aria-live="polite">
-          <h3 id="payment-title" class="font-serif text-2xl">Règlement de votre prestation</h3>
+          <h3 id="payment-title" class="font-serif text-2xl">Faire un don</h3>
           <p class="mt-3 text-sm leading-6 text-ink/75"><span id="payment-service"></span> · <strong id="payment-amount" class="text-gold"></strong></p>
-          <a id="payment-link" class="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-5 py-2 text-sm font-medium text-plum transition hover:bg-ink" href="https://www.paypal.me/caromancie" target="_blank" rel="noopener noreferrer">Payer avec PayPal</a>
-          <p class="mt-4 text-xs leading-6 text-ink/65">L’envoi de votre demande ne confirme pas le paiement. Le tirage sera réalisé après vérification de la réception du règlement.</p>
+          <div id="paypal-checkout" class="mt-4 max-w-md"></div>
+          <p class="mt-4 text-xs leading-6 text-ink/65">Le formulaire est envoyé uniquement après confirmation du paiement par PayPal Checkout. Le tirage sera réalisé après vérification de la réception du règlement.</p>
         </section>
 
         <fieldset class="grid gap-5">
@@ -101,7 +97,7 @@ const adresse = 'caromancie.aide@gmail.com';
         </fieldset>
         <button type="submit" class="min-h-12 justify-self-start rounded-full bg-gold px-6 font-medium text-plum transition hover:bg-ink">Envoyer le message</button>
         <p id="contact-status" class="min-h-6 text-sm text-ink/80" role="status" aria-live="polite"></p>
-        <p class="text-xs leading-6 text-ink/60">L’envoi est assuré par FormSubmit, qui transmet votre message par e-mail et conserve les soumissions pendant 30 jours. Lors du premier envoi, une validation de l’adresse de réception peut être demandée. Les coordonnées saisies accompagnent votre message pour permettre une réponse.</p>
+        <p class="text-xs leading-6 text-ink/60">Pour un contact général, FormSubmit transmet le message par e-mail et conserve les soumissions pendant 30 jours. Pour une prestation payante, le formulaire est transmis après confirmation du paiement par PayPal Checkout.</p>
       </form>
     </div>
   </section>
@@ -113,21 +109,114 @@ const adresse = 'caromancie.aide@gmail.com';
     const paymentSummary = document.querySelector<HTMLElement>('#payment-summary');
     const paymentService = document.querySelector<HTMLElement>('#payment-service');
     const paymentAmount = document.querySelector<HTMLElement>('#payment-amount');
-    const paymentLink = document.querySelector<HTMLAnchorElement>('#payment-link');
+    const checkout = document.querySelector<HTMLElement>('#paypal-checkout');
     const prestation = new URLSearchParams(window.location.search).get('prestation');
+    let paypalSdkPromise: Promise<void> | null = null;
+    let paiementTermine = false;
+    const recipient = form?.dataset.recipient;
+
+    type PaypalButtons = {
+      Buttons: (options: {
+        createOrder: () => Promise<string>;
+        onApprove: (data: { orderID: string }) => Promise<void>;
+        onError: (error: unknown) => void;
+      }) => { render: (selector: string) => Promise<void> };
+    };
+
+    const paypalWindow = window as Window & { paypal?: PaypalButtons };
+
+    const chargerPayPal = async () => {
+      if (paypalWindow.paypal) return;
+      if (!paypalSdkPromise) {
+        paypalSdkPromise = (async () => {
+          const response = await fetch('/api/paiement/config');
+          if (!response.ok) throw new Error('Le paiement PayPal n’est pas encore configuré.');
+          const config: { clientId?: string } = await response.json();
+          if (!config.clientId) throw new Error('Le paiement PayPal n’est pas encore configuré.');
+
+          await new Promise<void>((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(config.clientId!)}&currency=EUR&intent=capture&components=buttons`;
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error('PayPal Checkout ne peut pas être chargé.'));
+            document.head.append(script);
+          });
+        })();
+      }
+      await paypalSdkPromise;
+      if (!paypalWindow.paypal) throw new Error('PayPal Checkout ne peut pas être chargé.');
+    };
+
+    const afficherCheckout = async (serviceId: string) => {
+      if (!checkout || paiementTermine) return;
+      checkout.replaceChildren();
+      checkout.textContent = 'Chargement du paiement PayPal…';
+      try {
+        await chargerPayPal();
+        if (objet?.selectedOptions[0]?.dataset.serviceId !== serviceId || paiementTermine || !checkout) return;
+        checkout.replaceChildren();
+        await paypalWindow.paypal!.Buttons({
+          createOrder: async () => {
+            if (!form?.reportValidity()) throw new Error('Complétez le formulaire avant de payer.');
+            const response = await fetch('/api/paiement/commande', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ prestationId: serviceId }),
+            });
+            const result: { id?: string; erreur?: string } = await response.json();
+            if (!response.ok || !result.id) throw new Error(result.erreur ?? 'Impossible de préparer le paiement.');
+            return result.id;
+          },
+          onApprove: async ({ orderID }) => {
+            if (!form || !status) return;
+            status.textContent = 'PayPal confirme le paiement…';
+            const response = await fetch('/api/paiement/capture', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                orderId: orderID,
+                prestationId: serviceId,
+                formulaire: Object.fromEntries(new FormData(form)),
+              }),
+            });
+            const result: { paiementConfirme?: boolean; messageEnvoye?: boolean; erreur?: string } = await response.json();
+            if (result.paiementConfirme) {
+              paiementTermine = true;
+              if (objet) objet.disabled = true;
+              checkout?.replaceChildren();
+              if (status) status.textContent = result.messageEnvoye
+                ? 'Paiement confirmé par PayPal. Votre demande a bien été envoyée.'
+                : result.erreur ?? 'Paiement confirmé. Contactez Caromancie pour transmettre votre demande.';
+              return;
+            }
+            if (status) status.textContent = result.erreur ?? 'Le paiement n’a pas pu être confirmé. Votre demande n’a pas été envoyée.';
+          },
+          onError: (error) => {
+            console.error('PayPal Checkout', error);
+            if (status) status.textContent = 'Le paiement n’a pas abouti. Votre demande n’a pas été envoyée.';
+          },
+        }).render('#paypal-checkout');
+      } catch (error) {
+        if (checkout) checkout.textContent = error instanceof Error ? error.message : 'PayPal Checkout est indisponible.';
+      }
+    };
 
     const updatePaymentSummary = () => {
       const selectedOption = objet?.selectedOptions[0];
       const amount = selectedOption?.dataset.price;
-      if (!selectedOption || !amount || !paymentSummary || !paymentService || !paymentAmount || !paymentLink) {
+      const serviceId = selectedOption?.dataset.serviceId;
+      if (!selectedOption || !amount || !serviceId || !paymentSummary || !paymentService || !paymentAmount || !checkout) {
         paymentSummary?.classList.add('hidden');
+        checkout?.replaceChildren();
+        if (objet) objet.disabled = paiementTermine;
         return;
       }
 
       paymentService.textContent = selectedOption.textContent?.split(' — ').slice(0, -1).join(' — ') ?? '';
       paymentAmount.textContent = `${amount} € à régler`;
-      paymentLink.href = `https://www.paypal.me/caromancie/${amount}EUR`;
       paymentSummary.classList.remove('hidden');
+      if (objet) objet.disabled = paiementTermine;
+      void afficherCheckout(serviceId);
     };
 
     if (objet && prestation && Array.from(objet.options).some((option) => option.value === prestation)) {
@@ -139,13 +228,17 @@ const adresse = 'caromancie.aide@gmail.com';
     form?.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity() || !status) return;
+      if (objet?.selectedOptions[0]?.dataset.serviceId) {
+        status.textContent = 'Pour envoyer une demande de prestation, terminez le paiement PayPal Checkout.';
+        return;
+      }
 
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (button) button.disabled = true;
       status.textContent = 'Envoi en cours…';
 
       try {
-        const response = await fetch(`https://formsubmit.co/ajax/${form.dataset.recipient}`, {
+        const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient ?? '')}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(form))),
