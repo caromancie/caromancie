@@ -14,6 +14,7 @@ export const onRequestPost = gerer(async ({ request }) => {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(formulaire),
+            signal: AbortSignal.timeout(10000),
         });
     } catch {
         throw new ErreurRequete("Le service d’envoi est momentanément indisponible. Réessayez dans quelques instants.", 502);
