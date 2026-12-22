@@ -64,7 +64,7 @@ const adresse = 'caromancie.aide@gmail.com';
           <h3 id="payment-title" class="font-serif text-2xl">Gratuit pour le moment</h3>
           <p class="mt-3 text-sm leading-6 text-ink/75"><span id="payment-service"></span> · <strong id="payment-amount" class="text-gold"></strong></p>
           <div id="paypal-checkout" class="mt-4 max-w-md"></div>
-          <p class="mt-4 text-xs leading-6 text-ink/65">Le formulaire est envoyé uniquement après confirmation du paiement par PayPal Checkout. Le tirage sera réalisé après vérification de la réception du règlement.</p>
+          <p class="mt-4 text-xs leading-6 text-ink/65">Vous pouvez envoyer votre demande sans confirmer de paiement PayPal. Le paiement en ligne reste facultatif pour le moment.</p>
         </section>
 
         <fieldset class="grid gap-5">
@@ -99,7 +99,7 @@ const adresse = 'caromancie.aide@gmail.com';
         </fieldset>
         <button type="submit" class="min-h-12 justify-self-start rounded-full bg-gold px-6 font-medium text-plum transition hover:bg-ink">Envoyer le message</button>
         <p id="contact-status" class="min-h-6 text-sm text-ink/80" role="status" aria-live="polite"></p>
-        <p class="text-xs leading-6 text-ink/60">Pour un contact général, FormSubmit transmet le message par e-mail et conserve les soumissions pendant 30 jours. Pour une prestation payante, le formulaire est transmis après confirmation du paiement par PayPal Checkout.</p>
+        <p class="text-xs leading-6 text-ink/60">FormSubmit transmet votre message par e-mail et conserve les soumissions pendant 30 jours. Vous pouvez envoyer une demande de prestation sans effectuer ni confirmer le paiement PayPal.</p>
       </form>
     </div>
   </section>
@@ -230,11 +230,6 @@ const adresse = 'caromancie.aide@gmail.com';
     form?.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!form.reportValidity() || !status) return;
-      if (objet?.selectedOptions[0]?.dataset.serviceId) {
-        status.textContent = 'Pour envoyer une demande de prestation, terminez le paiement PayPal Checkout.';
-        return;
-      }
-
       const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (button) button.disabled = true;
       status.textContent = 'Envoi en cours…';
