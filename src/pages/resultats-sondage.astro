@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Résultats du sondage — La Petite Lune | Caromancie" description="Découvrez les résultats du sondage sur La Petite Lune, le courrier mystère de Caromancie.">
+  <section class="px-6 py-14 sm:py-18 md:px-12 md:py-24">
+    <div class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-gold/35 bg-gradient-to-br from-[#392541] via-[#30203a] to-[#21182b] px-6 py-9 shadow-xl sm:px-10 sm:py-12 md:px-14 md:py-14">
+      <div aria-hidden="true" class="absolute -right-20 -top-20 size-72 rounded-full border border-gold/10"><div class="absolute inset-8 rounded-full border border-gold/10"><div class="absolute inset-8 rounded-full border border-gold/10"></div></div></div>
+      <div class="relative">
+        <a href="/#petite-lune" class="text-sm text-gold underline decoration-gold/50 underline-offset-4 hover:decoration-gold">← Retour à La Petite Lune</a>
+        <p class="eyebrow mb-3 mt-8 text-gold">Votre avis compte</p>
+        <h1 class="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">Résultats du sondage</h1>
+        <p class="mt-3 font-serif text-xl italic text-gold">La Petite Lune · Le courrier mystère de Caromancie</p>
+
+        <div id="resultats-attente" class="mt-10 rounded-2xl border border-gold/20 bg-black/10 p-6 sm:p-8" role="status" aria-live="polite">
+          <span class="font-serif text-3xl text-gold" aria-hidden="true">☾</span>
+          <p id="resultats-attente-titre" class="mt-3 font-serif text-xl">Chargement des résultats enregistrés…</p>
+          <p id="resultats-attente-detail" class="mt-2 max-w-2xl text-sm leading-7 text-ink/70">La page vérifie les réponses reçues et mettra les totaux à jour automatiquement.</p>
+        </div>
+
+        <div id="resultats-disponibles" class="mt-10 hidden" aria-live="polite">
+          <p id="resultats-total" class="font-serif text-2xl"></p>
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            <section aria-labelledby="resultats-interet-titre" class="rounded-2xl border border-gold/20 bg-black/10 p-5 sm:p-7">
+              <h2 id="resultats-interet-titre" class="font-serif text-2xl">Intérêt pour le projet</h2>
+              <p class="mt-2 text-sm text-ink/65">Répartition de toutes les réponses à la question principale.</p>
+              <div id="resultats-interet" class="mt-6 space-y-5"></div>
+            </section>
+            <section aria-labelledby="resultats-frequence-titre" class="rounded-2xl border border-gold/20 bg-black/10 p-5 sm:p-7">
+              <h2 id="resultats-frequence-titre" class="font-serif text-2xl">Fréquence souhaitée</h2>
+              <p id="resultats-base-frequence" class="mt-2 text-sm text-ink/65"></p>
+              <div id="resultats-frequence" class="mt-6 space-y-5"></div>
+            </section>
+          </div>
+          <p class="mt-5 text-xs text-ink/60">Les résultats se mettent à jour automatiquement pendant que cette page est ouverte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    type LigneResultat = { choix: string; nombre: number; pourcentage: number };
+    type DonneesResultats = { total: number; totalFrequences: number; interets: LigneResultat[]; frequences: LigneResultat[] };
+    const attente = document.querySelector<HTMLElement>("#resultats-attente");
+    const titreAttente = document.querySelector<HTMLElement>("#resultats-attente-titre");
+    const detailAttente = document.querySelector<HTMLElement>("#resultats-attente-detail");
+    const disponibles = document.querySelector<HTMLElement>("#resultats-disponibles");
+    const total = document.querySelector<HTMLElement>("#resultats-total");
+    const baseFrequence = document.querySelector<HTMLElement>("#resultats-base-frequence");
+    const endpoint = "/api/sondage-petite-lune-resultats";
+    const nomsInteret: Record<string, string> = {
+      oui: "Oui, absolument ! 💜",
+      interessee: "L'idée me plaît, j'aimerais en savoir plus.",
+      non: "Non, pas pour le moment.",
+    };
+    const nomsFrequence: Record<string, string> = {
+      mensuel: "Chaque mois.",
+      trimestriel: "Tous les trois mois.",
+      occasionnel: "Occasionnellement.",
+    };
+    function afficherLignes(conteneur: HTMLElement | null, lignes: LigneResultat[], noms: Record<string, string>) {
+      if (!conteneur) return;
+      conteneur.replaceChildren();
+      for (const ligne of lignes) {
+        const bloc = document.createElement("div");
+        const entete = document.createElement("div");
+        entete.className = "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm";
+        const libelle = document.createElement("span");
+        libelle.textContent = noms[ligne.choix] || ligne.choix;
+        const chiffre = document.createElement("span");
+        chiffre.className = "shrink-0 font-medium text-gold";
+        chiffre.textContent = `${ligne.nombre} · ${ligne.pourcentage} %`;
+        entete.append(libelle, chiffre);
+        const piste = document.createElement("div");
+        piste.className = "mt-2 h-2 overflow-hidden rounded-full bg-white/10";
+        piste.setAttribute("role", "img");
+        piste.setAttribute("aria-label", `${ligne.pourcentage} %`);
+        const barre = document.createElement("div");
+        barre.className = "h-full rounded-full bg-gradient-to-r from-[#9c78a8] to-[#d9b978] transition-[width] duration-500";
+        barre.style.width = `${Math.max(0, Math.min(100, ligne.pourcentage))}%`;
+        piste.append(barre);
+        bloc.append(entete, piste);
+        conteneur.append(bloc);
+      }
+    }
+    async function chargerResultats() {
+      try {
+        const reponse = await fetch(endpoint, { cache: "no-store" });
+        if (!reponse.ok) throw new Error("Échec de la lecture des résultats");
+        const donnees = await reponse.json() as DonneesResultats;
+        if (total) total.textContent = `${donnees.total} participant${donnees.total === 1 ? "" : "s"} au total`;
+        if (baseFrequence) baseFrequence.textContent = `Parmi les ${donnees.totalFrequences} personnes intéressées`;
+        afficherLignes(document.querySelector<HTMLElement>("#resultats-interet"), donnees.interets, nomsInteret);
+        afficherLignes(document.querySelector<HTMLElement>("#resultats-frequence"), donnees.frequences, nomsFrequence);
+        attente?.classList.add("hidden");
+        disponibles?.classList.remove("hidden");
+      } catch {
+        if (titreAttente) titreAttente.textContent = "Résultats momentanément indisponibles.";
+        if (detailAttente) detailAttente.textContent = "Une nouvelle tentative sera effectuée automatiquement.";
+      }
+    }
+    void chargerResultats();
+    window.setInterval(() => { void chargerResultats(); }, 30000);
+  </script>
+</Base>

@@ -30,6 +30,60 @@ import Base from '../layouts/Base.astro';
       <a class="button mt-2" href="/consultations-et-tarifs/#tirage-personnalise">Demander mon tirage <span aria-hidden="true">↗</span></a>
     </div>
   </section>
+  <section id="petite-lune" class="px-6 py-16 md:px-12 md:py-20" aria-labelledby="petite-lune-titre">
+    <div class="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-gold/35 bg-gradient-to-br from-[#392541] via-[#30203a] to-[#21182b] px-6 py-10 shadow-xl sm:px-10 md:px-14 md:py-12">
+      <div aria-hidden="true" class="absolute -right-16 -top-20 size-72 rounded-full border border-gold/10"><div class="absolute inset-8 rounded-full border border-gold/10"><div class="absolute inset-8 rounded-full border border-gold/10"></div></div></div>
+      <div class="relative grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_220px] md:gap-12">
+        <div>
+          <p class="eyebrow mb-3 text-gold">Une idée en préparation</p>
+          <h2 id="petite-lune-titre" class="font-serif text-4xl tracking-tight md:text-5xl">La Petite Lune</h2>
+          <p class="mt-2 font-serif text-xl italic text-gold">Le courrier mystère de Caromancie</p>
+        </div>
+        <div class="mx-auto w-full max-w-[190px]" aria-hidden="true">
+          <svg viewBox="0 0 220 170" fill="none" class="w-full drop-shadow-xl">
+            <path d="M167 25a31 31 0 1 0 27 47 27 27 0 0 1-27-47Z" fill="#D9B978" opacity=".9"/><path d="m35 65 75-38 75 38v69H35V65Z" fill="#E8D6B2"/><path d="m35 65 75 54 75-54" fill="#D7C09A"/><path d="m35 65 75 54 75-54" stroke="#A8874D" stroke-width="3"/><path d="M35 134l55-46m95 46-55-46" stroke="#B79A67" stroke-width="3"/><path d="M98 88h24v20l-12 8-12-8V88Z" fill="#805A86"/><path d="m110 93 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2-4.5-4.4 6.2-.9L110 93Z" fill="#E8D6B2"/><circle cx="48" cy="36" r="3" fill="#D9B978"/><circle cx="188" cy="102" r="2" fill="#D9B978"/><path d="m58 22 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#D9B978"/>
+          </svg>
+        </div>
+      </div>
+      <div class="relative mt-8 max-w-3xl space-y-4 leading-8 text-ink/80">
+        <p>🌙 <strong>ET SI CAROMANCIE VOUS ENVOYAIT UN PEU DE MAGIE DANS VOTRE BOÎTE AUX LETTRES ?</strong> ✨</p>
+        <p>J'ai une petite idée que j'aimerais vous soumettre…</p>
+        <p>Imaginez recevoir chaque mois un joli courrier mystère signé Caromancie ! 💜</p>
+        <p>À l'intérieur, vous pourriez découvrir :</p>
+        <p>🔮 Un tirage ou un message du mois.</p>
+        <p>🎁 Une surprise mystère.</p>
+        <p>🌸 Des petits goodies : marque-page, stickers, papeterie, bracelet, porte-clés en résine, carnet, chouchou, pendentif et bien d'autres petites attentions.</p>
+        <p>🧙‍♀️ Parfois même une création originale ou une surprise spéciale selon la saison !</p>
+        <p>Le tout pour <strong>15 € par mois</strong>, sans engagement, avec la possibilité de résilier à tout moment en un simple clic.</p>
+        <p>Mais avant de concrétiser cette idée, j'aimerais connaître votre avis !</p>
+        <p>💌 <strong>Seriez-vous intéressé(e) par La Petite Lune, le courrier mystère de Caromancie ?</strong></p>
+        <p>Votre avis compte énormément et m'aidera à savoir si cette petite aventure mérite de voir le jour.</p>
+        <p>Merci pour votre participation ! 💜✨</p>
+      </div>
+      <form id="sondage-petite-lune" class="relative mt-10 max-w-3xl rounded-2xl border border-gold/20 bg-black/10 p-5 sm:p-7" data-endpoint="/api/sondage-petite-lune">
+        <fieldset>
+          <legend class="font-serif text-2xl leading-tight">Seriez-vous intéressé(e) par La Petite Lune, le courrier mystère de Caromancie ?</legend>
+          <div class="mt-5 grid gap-3">
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3"><input required type="radio" name="interet" value="oui" class="mt-1 accent-[#d9b978]"/><span>Oui, absolument ! 💜</span></label>
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3"><input required type="radio" name="interet" value="interessee" class="mt-1 accent-[#d9b978]"/><span>L'idée me plaît, j'aimerais en savoir plus.</span></label>
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3"><input required type="radio" name="interet" value="non" class="mt-1 accent-[#d9b978]"/><span>Non, pas pour le moment.</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="frequence-petite-lune" class="mt-7 hidden">
+          <legend class="font-serif text-xl">À quelle fréquence aimeriez-vous recevoir ce courrier ?</legend>
+          <div class="mt-4 grid gap-3 sm:grid-cols-3">
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3"><input type="radio" name="frequence" value="mensuel" class="mt-1 accent-[#d9b978]"/><span>Chaque mois.</span></label>
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3"><input type="radio" name="frequence" value="trimestriel" class="mt-1 accent-[#d9b978]"/><span>Tous les trois mois.</span></label>
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 p-3"><input type="radio" name="frequence" value="occasionnel" class="mt-1 accent-[#d9b978]"/><span>Occasionnellement.</span></label>
+          </div>
+        </fieldset>
+        <label class="absolute -left-[10000px]" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off" /></label>
+        <button class="button mt-7" type="submit">Envoyer ma réponse</button>
+        <p id="sondage-petite-lune-message" class="mt-4 text-sm" role="status" aria-live="polite"></p>
+      </form>
+      <a class="mt-5 inline-block text-sm text-gold underline decoration-gold/50 underline-offset-4 hover:decoration-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" href="/resultats-sondage/">Voir les résultats du sondage</a>
+    </div>
+  </section>
   <section id="explorer" class="border-y border-ink/15 bg-white/35 px-6 py-20 md:px-12">
     <div class="mx-auto max-w-6xl">
       <div class="mb-12 flex flex-wrap items-end justify-between gap-5">
@@ -76,6 +130,35 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
   </section>
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#sondage-petite-lune");
+    const interetRadios = form?.querySelectorAll<HTMLInputElement>('input[name="interet"]');
+    const frequence = document.querySelector<HTMLElement>("#frequence-petite-lune");
+    const message = document.querySelector<HTMLElement>("#sondage-petite-lune-message");
+    const debut = Date.now();
+    interetRadios?.forEach(radio => radio.addEventListener("change", () => {
+      const interesse = form?.querySelector<HTMLInputElement>('input[name="interet"]:checked')?.value !== "non";
+      frequence?.classList.toggle("hidden", !interesse);
+      frequence?.querySelectorAll<HTMLInputElement>("input").forEach(input => { input.required = interesse; if (!interesse) input.checked = false; });
+    }));
+    form?.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!form.reportValidity() || !message) return;
+      const bouton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (bouton) bouton.disabled = true;
+      message.textContent = "Envoi de votre réponse…";
+      const donnees = new FormData(form);
+      try {
+        const reponse = await fetch(form.dataset.endpoint!, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ interet: donnees.get("interet"), frequence: donnees.get("frequence"), site: donnees.get("site"), temps: Date.now() - debut }) });
+        const resultat = await reponse.json();
+        if (!reponse.ok) throw new Error(resultat.erreur || "Votre réponse n'a pas pu être enregistrée.");
+        form.innerHTML = '<p class="font-serif text-2xl">Merci pour votre participation ! 💜✨</p><p class="mt-3 leading-7 text-ink/75">Votre réponse a bien été enregistrée.</p>';
+      } catch (erreur) {
+        message.textContent = erreur instanceof Error ? erreur.message : "Une erreur est survenue. Réessayez.";
+        if (bouton) bouton.disabled = false;
+      }
+    });
+  </script>
   <section aria-labelledby="lithotherapie" class="px-6 py-16 md:px-12 md:py-20">
     <a href="/lithotherapie/" class="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-br from-[#392541] via-[#30203a] to-[#21182b] text-inherit no-underline shadow-xl md:grid-cols-[1fr_1.1fr]">
       <img src="/optimisation-webp/lithotherapie-illustration.webp" alt="" width="1536" height="1024" loading="lazy" class="aspect-[3/2] h-full w-full border-b border-gold/15 object-cover md:border-b-0 md:border-r" />
